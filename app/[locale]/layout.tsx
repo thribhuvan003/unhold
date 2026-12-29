@@ -64,6 +64,7 @@ export const metadata: Metadata = {
   },
   description: defaultDescription,
   applicationName: brand.publicName,
+  icons: { icon: "/icon.svg" },
   keywords: [
     "Unhold",
     "unhold.live",
