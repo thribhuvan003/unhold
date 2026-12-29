@@ -148,8 +148,8 @@ export function MarkSentForm({
       className="u-card animate-fade-up p-4"
       aria-busy={submitting}
     >
-      <p className="text-[0.90625rem] font-semibold text-[var(--ink)]">{t('title')}</p>
-      <p className="mt-1 text-[0.78125rem] leading-normal text-[var(--ink-muted)]">
+      <p className="text-[1rem] font-semibold text-[var(--ink)]">{t('title')}</p>
+      <p className="mt-1 text-[0.875rem] leading-normal text-[var(--ink-muted)]">
         {isFinal ? t('subtitleFinal') : t('subtitle', { next })}
       </p>
 
@@ -160,13 +160,13 @@ export function MarkSentForm({
       ) : null}
 
       {proofFile ? (
-        <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[var(--success-muted)] px-3 py-1.5 text-[0.78125rem] font-semibold text-[var(--success)]">
+        <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[var(--success-muted)] px-3 py-1.5 text-[0.875rem] font-semibold text-[var(--success)]">
           {t('proofAdded', { name: proofFile.name })}
         </p>
       ) : (
         <label
           className={cn(
-            'mt-3 flex min-h-[64px] w-full cursor-pointer items-center justify-center rounded-[var(--radius-md)] border-2 border-dashed border-[var(--border-strong)] bg-[var(--paper)] px-4 text-[0.84375rem] font-semibold text-[var(--ink-muted)]',
+            'mt-3 flex min-h-[64px] w-full cursor-pointer items-center justify-center rounded-[var(--radius-md)] border-2 border-dashed border-[var(--border-strong)] bg-[var(--paper)] px-4 text-[0.9375rem] font-semibold text-[var(--ink-muted)]',
             (proofGateBlocked || submitting || success) && 'cursor-not-allowed opacity-55',
           )}
         >
@@ -196,7 +196,7 @@ export function MarkSentForm({
       <button
         type="submit"
         disabled={proofGateBlocked || submitting || success}
-        className="u-btn u-btn-secondary mt-3 flex min-h-[48px] w-full text-[0.9375rem] font-semibold disabled:opacity-50"
+        className="u-btn u-btn-secondary mt-3 flex min-h-[48px] w-full text-[1rem] font-semibold disabled:opacity-50"
       >
         {submitting ? (
           <>

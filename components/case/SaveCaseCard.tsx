@@ -84,7 +84,7 @@ export function SaveCaseCard({
   if (compact) {
     return (
       <div
-        className={cn("flex flex-wrap items-center gap-2 text-xs", className)}
+        className={cn("flex flex-wrap items-center gap-2 text-[0.8125rem]", className)}
       >
         <span className="text-[var(--ink-faint)]">{t("caseCode")}</span>
         <span className="type-mono-data text-[var(--ink)]">{publicId}</span>
@@ -113,13 +113,13 @@ export function SaveCaseCard({
         <h1 className="type-display mt-2 text-xl text-[var(--ink)]">
           {t("title")}
         </h1>
-        <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">
+        <p className="mt-2 text-[0.9375rem] leading-relaxed text-[var(--ink-muted)]">
           {t("body")}
         </p>
       </div>
 
       <div className="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] px-3 py-3">
-        <p className="text-xs font-semibold text-[var(--ink-faint)]">
+        <p className="text-[0.8125rem] font-semibold text-[var(--ink-faint)]">
           {t("caseCode")}
         </p>
         <p className="type-mono-data mt-1 text-lg text-[var(--ink)]">
@@ -128,7 +128,7 @@ export function SaveCaseCard({
         <button
           type="button"
           onClick={() => copy("code", publicId)}
-          className="u-btn u-btn-ghost mt-2 min-h-[44px] w-full text-sm font-semibold"
+          className="u-btn u-btn-ghost mt-2 min-h-[44px] w-full text-[0.9375rem] font-semibold"
         >
           {copied === "code" ? t("copied") : t("copyCode")}
         </button>
@@ -136,33 +136,33 @@ export function SaveCaseCard({
 
       {recoveryCode ? (
         <div className="rounded-[var(--radius-md)] border border-[var(--saffron)]/40 bg-[var(--warn-muted)] px-3 py-3">
-          <p className="text-xs font-semibold text-[var(--ink)]">
+          <p className="text-[0.8125rem] font-semibold text-[var(--ink)]">
             {t("recoveryCode")}
           </p>
           <p className="type-mono-data mt-1 text-lg tracking-widest text-[var(--ink)]">
             {recoveryCode}
           </p>
-          <p className="mt-1.5 text-xs leading-normal text-[var(--ink-muted)]">
+          <p className="mt-1.5 text-[0.8125rem] leading-normal text-[var(--ink-muted)]">
             {t("recoveryHint")}
           </p>
           <button
             type="button"
             onClick={() => copy("recovery", recoveryCode)}
-            className="u-btn u-btn-ghost mt-2 min-h-[44px] w-full text-sm font-semibold"
+            className="u-btn u-btn-ghost mt-2 min-h-[44px] w-full text-[0.9375rem] font-semibold"
           >
             {copied === "recovery" ? t("copied") : t("copyRecovery")}
           </button>
 
           {smsRecoveryEnabled ? (
             <div className="mt-3 border-t border-[var(--saffron)]/25 pt-3">
-              <p className="text-xs font-semibold text-[var(--ink)]">
+              <p className="text-[0.8125rem] font-semibold text-[var(--ink)]">
                 {t("smsTitle")}
               </p>
-              <p className="mt-1 text-[0.6875rem] leading-relaxed text-[var(--ink-muted)]">
+              <p className="mt-1 text-[0.8125rem] leading-relaxed text-[var(--ink-muted)]">
                 {t("smsHint")}
               </p>
               <div className="relative mt-2">
-                <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-[var(--ink-faint)]">
+                <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[0.9375rem] text-[var(--ink-faint)]">
                   +91
                 </span>
                 <input
@@ -185,7 +185,7 @@ export function SaveCaseCard({
                   smsPhone.length < 10 ||
                   smsState === "sent"
                 }
-                className="u-btn u-btn-secondary mt-2 min-h-[44px] w-full text-sm font-semibold disabled:opacity-50"
+                className="u-btn u-btn-secondary mt-2 min-h-[44px] w-full text-[0.9375rem] font-semibold disabled:opacity-50"
               >
                 {smsState === "sending"
                   ? t("smsSending")
@@ -194,7 +194,7 @@ export function SaveCaseCard({
                     : t("smsSend")}
               </button>
               {smsError ? (
-                <p role="alert" className="mt-1.5 text-xs text-[var(--warn)]">
+                <p role="alert" className="mt-1.5 text-[0.8125rem] text-[var(--warn)]">
                   {smsError}
                 </p>
               ) : null}
@@ -202,28 +202,28 @@ export function SaveCaseCard({
           ) : null}
         </div>
       ) : (
-        <p className="text-xs leading-relaxed text-[var(--ink-faint)]">
+        <p className="text-[0.8125rem] leading-relaxed text-[var(--ink-faint)]">
           {t("recoveryMissing")}
         </p>
       )}
 
       <div className="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] px-3 py-3">
-        <p className="text-xs font-semibold text-[var(--ink-faint)]">
+        <p className="text-[0.8125rem] font-semibold text-[var(--ink-faint)]">
           {t("linkLabel")}
         </p>
-        <p className="mt-1 break-all text-xs text-[var(--color-sky-deep)]">
+        <p className="mt-1 break-all text-[0.8125rem] text-[var(--color-sky-deep)]">
           {caseUrl(caseId)}
         </p>
         <button
           type="button"
           onClick={() => copy("link", caseUrl(caseId))}
-          className="u-btn u-btn-ghost mt-2 min-h-[44px] w-full text-sm font-semibold"
+          className="u-btn u-btn-ghost mt-2 min-h-[44px] w-full text-[0.9375rem] font-semibold"
         >
           {copied === "link" ? t("copied") : t("copyLink")}
         </button>
       </div>
 
-      <p className="text-xs leading-relaxed text-[var(--ink-muted)]">
+      <p className="text-[0.8125rem] leading-relaxed text-[var(--ink-muted)]">
         {t("warning")}
       </p>
     </section>

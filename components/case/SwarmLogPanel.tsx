@@ -134,7 +134,7 @@ export function SwarmLogPanel({ events }: SwarmLogPanelProps) {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h3 className="type-display text-lg">AI Activity</h3>
-          <p className="type-caption mt-1 text-[0.875rem] text-ink-muted">
+          <p className="type-caption mt-1 text-[0.9375rem] text-ink-muted">
             What our AI agents have done on your case so far. Humans review anything flagged before it goes
             anywhere.
           </p>
@@ -145,7 +145,7 @@ export function SwarmLogPanel({ events }: SwarmLogPanelProps) {
       </div>
 
       {events.length > 0 ? (
-        <label className="mt-4 inline-flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-[var(--radius-md)] text-sm text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)]">
+        <label className="mt-4 inline-flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-[var(--radius-md)] text-[0.9375rem] text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)]">
           <input
             type="checkbox"
             checked={flaggedOnly}
@@ -159,15 +159,15 @@ export function SwarmLogPanel({ events }: SwarmLogPanelProps) {
       {events.length === 0 ? (
         <div className="u-empty mt-5">
           <Bot className="mx-auto h-8 w-8 text-[var(--ink-faint)]" strokeWidth={1.25} aria-hidden="true" />
-          <p className="mt-3 text-sm text-[var(--ink-muted)]">No AI activity yet.</p>
-          <p className="mt-1 text-xs text-[var(--ink-faint)]">
+          <p className="mt-3 text-[0.9375rem] text-[var(--ink-muted)]">No AI activity yet.</p>
+          <p className="mt-1 text-[0.8125rem] text-[var(--ink-faint)]">
             Activity will appear here after intake classification or evidence checks.
           </p>
         </div>
       ) : visibleEvents.length === 0 ? (
         <div className="mt-5 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--paper)] px-6 py-8 text-center">
-          <p className="text-sm text-[var(--ink-muted)]">Nothing flagged so far.</p>
-          <p className="mt-1 text-xs text-[var(--ink-faint)]">
+          <p className="text-[0.9375rem] text-[var(--ink-muted)]">Nothing flagged so far.</p>
+          <p className="mt-1 text-[0.8125rem] text-[var(--ink-faint)]">
             That&apos;s a good sign — toggle the filter off to see all activity.
           </p>
         </div>
@@ -198,13 +198,13 @@ export function SwarmLogPanel({ events }: SwarmLogPanelProps) {
                           {severity.badge && severity.badgeTone ? (
                             <Badge tone={severity.badgeTone}>{severity.badge}</Badge>
                           ) : null}
-                          <time dateTime={event.created_at} className="type-mono-data ml-auto text-[0.6875rem] text-ink-faint">
+                          <time dateTime={event.created_at} className="type-mono-data ml-auto text-[0.8125rem] text-ink-faint">
                             {formatTimestamp(event.created_at)}
                           </time>
                         </div>
-                        <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink)]">{event.message}</p>
+                        <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-[var(--ink)]">{event.message}</p>
                         {event.automated ? (
-                          <p className="mt-1.5 text-xs text-[var(--ink-faint)]">
+                          <p className="mt-1.5 text-[0.8125rem] text-[var(--ink-faint)]">
                             Automated — you review before any action is taken.
                           </p>
                         ) : null}

@@ -213,7 +213,7 @@ export default async function CaseDetailPage({ params }: PageProps) {
   if (!data.authorized) {
     return (
       <section className="u-case-shell mx-auto flex w-full flex-col gap-4">
-        <div className="u-card animate-scale-in border-[var(--warn)]/25 bg-[var(--warn-muted)] px-5 py-6 text-sm text-[var(--ink)]">
+        <div className="u-card animate-scale-in border-[var(--warn)]/25 bg-[var(--warn-muted)] px-5 py-6 text-[0.9375rem] text-[var(--ink)]">
           <p className="font-medium">{t('accessDeniedTitle')}</p>
           <p className="mt-1 text-[var(--ink-muted)]">{t('accessDeniedBody')}</p>
           <Link
@@ -289,7 +289,7 @@ export default async function CaseDetailPage({ params }: PageProps) {
             />
           ))}
         </div>
-        <p className="mt-2 text-[0.84375rem] font-semibold text-[var(--ink-muted)]">
+        <p className="mt-2 text-[0.9375rem] font-semibold text-[var(--ink-muted)]">
           {t('stepOf', { num: model.stageNum, title: model.stageTitle })}
         </p>
       </header>
@@ -346,7 +346,7 @@ export default async function CaseDetailPage({ params }: PageProps) {
       {data.microUpiPattern ? (
         <p
           data-testid="micro-upi-note"
-          className="rounded-[var(--radius-md)] border border-[var(--saffron)]/35 bg-[var(--warn-muted)] px-3.5 py-2.5 text-xs leading-relaxed text-[var(--ink)]"
+          className="rounded-[var(--radius-md)] border border-[var(--saffron)]/35 bg-[var(--warn-muted)] px-3.5 py-2.5 text-[0.8125rem] leading-relaxed text-[var(--ink)]"
         >
           {t('microUpiNote')}
         </p>

@@ -80,7 +80,7 @@ export function RequestDraft({ caseId, level }: RequestDraftProps) {
         <Loader2 className="h-5 w-5 animate-spin text-[var(--color-sky-deep)]" aria-hidden="true" />
         <h1 className="type-display text-xl">{t('startingTitle')}</h1>
       </div>
-      <p className="text-sm leading-relaxed text-[var(--ink-muted)]">{t('startingBody')}</p>
+      <p className="text-[0.9375rem] leading-relaxed text-[var(--ink-muted)]">{t('startingBody')}</p>
     </div>
   );
 }

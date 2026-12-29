@@ -67,8 +67,8 @@ export function BundleButton({
       data-testid="proof-pack"
       className={cn('u-card p-4', className)}
     >
-      <p className="text-[0.90625rem] font-semibold text-[var(--ink)]">Your proof pack (one sealed PDF)</p>
-      <p className="mt-1 text-[0.78125rem] leading-normal text-[var(--ink-muted)]">
+      <p className="text-[1rem] font-semibold text-[var(--ink)]">Your proof pack (one sealed PDF)</p>
+      <p className="mt-1 text-[0.875rem] leading-normal text-[var(--ink-muted)]">
         {compact
           ? 'Seal your checked papers into one PDF with a tamper-evident checksum. Attach this file when you send the letter.'
           : "We combine your checked papers into one PDF with a cover page and a tamper-evident checksum (it shows the file hasn't changed since you sealed it). You attach it to your letter."}
@@ -79,7 +79,7 @@ export function BundleButton({
           type="button"
           onClick={createBundle}
           disabled={phase === 'creating'}
-          className="u-btn u-btn-secondary mt-3 flex min-h-[46px] w-full text-sm font-semibold disabled:opacity-50"
+          className="u-btn u-btn-secondary mt-3 flex min-h-[46px] w-full text-[0.9375rem] font-semibold disabled:opacity-50"
         >
           {phase === 'creating' ? (
             <>
@@ -100,16 +100,16 @@ export function BundleButton({
 
       {phase === 'done' && result ? (
         <div className="animate-scale-in">
-          <p className="mt-3 text-[0.84375rem] font-semibold text-[var(--success)]">
+          <p className="mt-3 text-[0.9375rem] font-semibold text-[var(--success)]">
             ✓ Proof pack ready — {result.evidence_count} paper
             {result.evidence_count === 1 ? '' : 's'} sealed together
           </p>
-          <p className="type-mono-data mt-1 text-[0.71875rem] text-ink-faint">
+          <p className="type-mono-data mt-1 text-[0.8125rem] text-ink-faint">
             seal code {result.manifest_sha256.slice(0, 12)}… · download link works for 1 hour
           </p>
           <a
             href={result.download_url}
-            className="u-btn u-btn-primary mt-2.5 flex min-h-[46px] w-full text-sm font-semibold"
+            className="u-btn u-btn-primary mt-2.5 flex min-h-[46px] w-full text-[0.9375rem] font-semibold"
           >
             ↓ Download proof pack (PDF)
           </a>

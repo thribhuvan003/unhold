@@ -85,7 +85,7 @@ export default function CasesPage() {
         <div>
           <p className="type-eyebrow">Your pipeline</p>
           <h1 className="type-display mt-1 text-3xl">My cases</h1>
-          <p className="type-lead mt-2 text-[0.9375rem]">
+          <p className="type-lead mt-2 text-[1rem]">
             Track progress, upload evidence, and take action when needed.
           </p>
         </div>
@@ -101,7 +101,7 @@ export default function CasesPage() {
           <Card className="animate-fade-up px-8 py-14 text-center">
             <FolderOpen className="mx-auto h-10 w-10 text-[var(--ink-faint)]" strokeWidth={1.25} aria-hidden="true" />
             <p className="type-display mt-4 text-lg">No cases yet</p>
-            <p className="mx-auto mt-2 max-w-sm text-sm text-[var(--ink-muted)]">
+            <p className="mx-auto mt-2 max-w-sm text-[0.9375rem] text-[var(--ink-muted)]">
               Start by recording the restriction details you know. No account needed.
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -134,7 +134,7 @@ export default function CasesPage() {
         <Card className="animate-fade-up px-8 py-14 text-center">
           <FolderOpen className="mx-auto h-10 w-10 text-[var(--ink-faint)]" strokeWidth={1.25} aria-hidden="true" />
           <p className="type-display mt-4 text-lg">No cases yet</p>
-          <p className="mx-auto mt-2 max-w-sm text-sm text-[var(--ink-muted)]">
+          <p className="mx-auto mt-2 max-w-sm text-[0.9375rem] text-[var(--ink-muted)]">
             Start with a quick freeze report — no account required. You stay in control of every step.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -165,7 +165,7 @@ export default function CasesPage() {
                   </div>
 
                   <div className="mt-5">
-                    <div className="flex items-center justify-between text-xs text-[var(--ink-faint)]">
+                    <div className="flex items-center justify-between text-[0.8125rem] text-[var(--ink-faint)]">
                       <span>Evidence readiness</span>
                       <span className="text-right">{readiness.label}</span>
                     </div>

@@ -56,7 +56,7 @@ export function LetterDetailsForm({ caseId, level, placeholdersMissing, evidence
   if (fillable.length === 0 && informational.length === 0) return null;
   if (evidenceReady === false) {
     return (
-      <div className="u-card border-[var(--warn)]/30 bg-[var(--warn-muted)] p-4 text-sm">
+      <div className="u-card border-[var(--warn)]/30 bg-[var(--warn-muted)] p-4 text-[0.9375rem]">
         {t('evidenceFirst')}
       </div>
     );
@@ -159,21 +159,21 @@ export function LetterDetailsForm({ caseId, level, placeholdersMissing, evidence
         className="flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-2 border-none bg-transparent px-4 py-3.5 text-left"
       >
         <span>
-          <span className="block text-sm font-semibold text-[var(--ink)]">{t('completeTitle')}</span>
-          <span className="mt-px block text-xs text-[var(--ink-faint)]">
+          <span className="block text-[0.9375rem] font-semibold text-[var(--ink)]">{t('completeTitle')}</span>
+          <span className="mt-px block text-[0.8125rem] text-[var(--ink-faint)]">
             {t('rewriteHint')}{' '}
             {missingCount > 0 ? t('stillMissing', { count: missingCount }) : t('allFilled')}
           </span>
         </span>
-        <span className="flex-none text-xs text-[var(--ink-faint)]">{open ? t('hide') : t('fillIn')}</span>
+        <span className="flex-none text-[0.8125rem] text-[var(--ink-faint)]">{open ? t('hide') : t('fillIn')}</span>
       </button>
 
       {open ? (
         <div className="flex flex-col gap-3 border-t border-[var(--surface)] px-4 py-3.5">
           {amountConflict ? (
             <div className="rounded-[var(--radius-md)] border border-[var(--warn)]/30 bg-[var(--warn-muted)] px-3.5 py-3 text-[var(--ink)]">
-              <p className="text-sm font-semibold">{t('amountTitle')}</p>
-              <p className="mt-1 text-[0.8125rem] leading-relaxed text-[var(--ink-muted)]">{t('amountBody')}</p>
+              <p className="text-[0.9375rem] font-semibold">{t('amountTitle')}</p>
+              <p className="mt-1 text-[0.875rem] leading-relaxed text-[var(--ink-muted)]">{t('amountBody')}</p>
               <div className="mt-2.5 grid gap-2 sm:grid-cols-2">
                 {[
                   { label: t('amountNotice'), value: amountConflict.noticeInr },
@@ -186,7 +186,7 @@ export function LetterDetailsForm({ caseId, level, placeholdersMissing, evidence
                     onClick={() => setValues((p) => ({ ...p, AMOUNT_INR: String(value) }))}
                     className="min-h-[44px] cursor-pointer rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface-raised)] px-3 py-2 text-left aria-pressed:border-[var(--ink)]"
                   >
-                    <span className="block text-xs text-[var(--ink-muted)]">{label}</span>
+                    <span className="block text-[0.8125rem] text-[var(--ink-muted)]">{label}</span>
                     <span className="block text-base font-semibold tabular-nums">
                       ₹{value.toLocaleString('en-IN')}
                     </span>
@@ -199,7 +199,7 @@ export function LetterDetailsForm({ caseId, level, placeholdersMissing, evidence
             const def = localizePlaceholderField(PLACEHOLDER_FIELDS[key], locale);
             return (
               <label key={key} className="block">
-                <span className="text-[0.8125rem] font-semibold text-[var(--ink)]">{def.label}</span>
+                <span className="text-[0.875rem] font-semibold text-[var(--ink)]">{def.label}</span>
                 <input
                   type={def.inputType}
                   inputMode={
@@ -221,9 +221,9 @@ export function LetterDetailsForm({ caseId, level, placeholdersMissing, evidence
                   aria-invalid={!!fieldErrors[key]}
                 />
                 {fieldErrors[key] ? (
-                  <span className="mt-1 block text-xs text-[var(--error)]">{fieldErrors[key]}</span>
+                  <span className="mt-1 block text-[0.8125rem] text-[var(--error)]">{fieldErrors[key]}</span>
                 ) : def.help ? (
-                  <span className="mt-1 block text-xs text-[var(--ink-faint)]">{def.help}</span>
+                  <span className="mt-1 block text-[0.8125rem] text-[var(--ink-faint)]">{def.help}</span>
                 ) : null}
               </label>
             );
@@ -234,7 +234,7 @@ export function LetterDetailsForm({ caseId, level, placeholdersMissing, evidence
               type="button"
               onClick={handleSave}
               disabled={saving}
-              className="u-btn u-btn-primary flex min-h-[44px] w-full gap-2 text-sm font-semibold disabled:opacity-50"
+              className="u-btn u-btn-primary flex min-h-[44px] w-full gap-2 text-[0.9375rem] font-semibold disabled:opacity-50"
             >
               {saving ? (
                 <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -250,7 +250,7 @@ export function LetterDetailsForm({ caseId, level, placeholdersMissing, evidence
               {informational.map(({ key, note }) => (
                 <p
                   key={key}
-                  className="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs leading-relaxed text-[var(--ink-muted)]"
+                  className="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-[0.8125rem] leading-relaxed text-[var(--ink-muted)]"
                 >
                   {note}
                 </p>

@@ -51,12 +51,12 @@ export default function OpsQueuePage() {
   return (
     <main className="mx-auto max-w-6xl px-4 py-10">
       <h1 className="text-3xl font-semibold text-[#0B1F33]">Human ops queue</h1>
-      <p className="mt-2 text-sm text-slate-600">
+      <p className="mt-2 text-[0.9375rem] text-slate-600">
         Operator JWT required. Cases are never auto-resolved — human review only.
       </p>
 
       {error && (
-        <p role="alert" className="mt-4 rounded-md bg-red-50 px-3 py-2 text-sm text-red-800">
+        <p role="alert" className="mt-4 rounded-md bg-red-50 px-3 py-2 text-[0.9375rem] text-red-800">
           {error}
         </p>
       )}

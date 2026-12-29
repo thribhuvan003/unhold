@@ -15,7 +15,7 @@ type ProvenanceChipProps = {
  */
 export function ProvenanceChip({ verifiedDate, sourceUrl, sourceLabel }: ProvenanceChipProps) {
   return (
-    <span className="inline-flex flex-wrap items-center gap-1.5 rounded-full bg-[var(--success-muted)] px-2 py-0.5 text-[0.65625rem] font-bold text-[var(--success)]">
+    <span className="inline-flex flex-wrap items-center gap-1.5 rounded-full bg-[var(--success-muted)] px-2 py-0.5 text-[0.8125rem] font-bold text-[var(--success)]">
       <span>✓ Verified {verifiedDate}</span>
       {sourceUrl ? (
         <a

@@ -16,17 +16,17 @@ export function DisproportionateFreezeCard({ freezeType, frozenAmountInr }: Prop
 
   return (
     <div className="u-card border-[var(--warn)]/30 bg-[var(--warn-muted)] p-5">
-      <p className="text-sm font-semibold text-[var(--ink)]">{t('title')}</p>
-      <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">
+      <p className="text-[0.9375rem] font-semibold text-[var(--ink)]">{t('title')}</p>
+      <p className="mt-2 text-[0.9375rem] leading-relaxed text-[var(--ink-muted)]">
         {freezeType === 'total_freeze' ? t('totalFreezeIntro') : t('debitFreezeIntro')}{' '}
         {t('positionLead')}
       </p>
 
-      <p className="mt-3 text-sm font-medium text-[var(--ink)]">{t('demandLabel')}</p>
-      <blockquote className="mt-2 rounded-lg border border-[var(--warn)]/30 bg-[var(--surface-raised)] p-4 text-sm leading-relaxed text-[var(--ink)]">
+      <p className="mt-3 text-[0.9375rem] font-medium text-[var(--ink)]">{t('demandLabel')}</p>
+      <blockquote className="mt-2 rounded-lg border border-[var(--warn)]/30 bg-[var(--surface-raised)] p-4 text-[0.9375rem] leading-relaxed text-[var(--ink)]">
         {t('quote', { holdClause })}
       </blockquote>
-      <p className="mt-3 text-sm">
+      <p className="mt-3 text-[0.9375rem]">
         <Link
           href="/guides/sop-2026"
           className="font-semibold text-[var(--color-sky-deep)] underline underline-offset-2"

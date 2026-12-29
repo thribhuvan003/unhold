@@ -62,10 +62,10 @@ export function PackageStatusCard({
   return (
     <section data-testid="package-status" className="u-card p-4">
       <p className="type-eyebrow">{t('eyebrow')}</p>
-      <p className="mt-1 text-[0.90625rem] font-semibold text-[var(--ink)]">
+      <p className="mt-1 text-[1rem] font-semibold text-[var(--ink)]">
         {t('title', { done: doneCount, total: rows.length })}
       </p>
-      <p className="mt-1 text-xs leading-relaxed text-[var(--ink-muted)]">{t('intro')}</p>
+      <p className="mt-1 text-[0.8125rem] leading-relaxed text-[var(--ink-muted)]">{t('intro')}</p>
       <ul className="mt-3 flex flex-col gap-2">
         {rows.map((row) => (
           <li
@@ -79,7 +79,7 @@ export function PackageStatusCard({
           >
             <span
               className={cn(
-                'mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full text-[0.6875rem] font-bold',
+                'mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full text-[0.8125rem] font-bold',
                 row.done
                   ? 'bg-[var(--success-muted)] text-[var(--success)]'
                   : 'bg-[var(--surface-raised)] text-[var(--ink-faint)]',
@@ -89,8 +89,8 @@ export function PackageStatusCard({
               {row.done ? <Check className="h-3.5 w-3.5" /> : '·'}
             </span>
             <div className="min-w-0">
-              <p className="text-[0.84375rem] font-semibold text-[var(--ink)]">{row.label}</p>
-              <p className="text-xs text-[var(--ink-faint)]">{row.note}</p>
+              <p className="text-[0.9375rem] font-semibold text-[var(--ink)]">{row.label}</p>
+              <p className="text-[0.8125rem] text-[var(--ink-faint)]">{row.note}</p>
             </div>
           </li>
         ))}

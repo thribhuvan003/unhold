@@ -371,7 +371,7 @@ export function PapersChecklist({
   return (
     <div className="flex flex-col gap-3.5" data-testid="papers-checklist">
       {reasonLabel ? (
-        <p className="rounded-[var(--radius-md)] border border-[var(--color-sky-deep)]/20 bg-[var(--color-sky-muted)] px-3 py-2 text-[0.8125rem] font-medium text-[var(--color-sky-deep)]">
+        <p className="rounded-[var(--radius-md)] border border-[var(--color-sky-deep)]/20 bg-[var(--color-sky-muted)] px-3 py-2 text-[0.875rem] font-medium text-[var(--color-sky-deep)]">
           {t.rich("reasonBanner", {
             reason: reasonLabel.toLowerCase(),
             strong: (chunks) => <strong>{chunks}</strong>,
@@ -380,7 +380,7 @@ export function PapersChecklist({
       ) : null}
       <p
         aria-live="polite"
-        className="type-mono-data text-[0.8125rem] text-ink-faint"
+        className="type-mono-data text-[0.875rem] text-ink-faint"
       >
         {t("added", { done: coreDone, total: coreCount })}
         {extrasDone ? t("extraSuffix", { extra: extrasDone }) : ""}
@@ -399,21 +399,21 @@ export function PapersChecklist({
             <div key={doc.type} className="u-card px-4 py-3.5">
               <div className="flex items-start gap-3">
                 <div className="min-w-0 flex-1">
-                  <p className="text-[0.90625rem] font-semibold text-[var(--ink)]">
+                  <p className="text-[1rem] font-semibold text-[var(--ink)]">
                     {doc.label}
                   </p>
-                  <p className="mt-1 text-[0.78125rem] leading-normal text-[var(--ink-muted)]">
+                  <p className="mt-1 text-[0.875rem] leading-normal text-[var(--ink-muted)]">
                     {doc.why}
                   </p>
                   {officialTerms && doc.term ? (
-                    <span className="mt-1.5 inline-block rounded border border-[var(--border)] bg-[var(--surface)] px-1.5 py-px text-[0.6875rem] text-[var(--ink-muted)]">
+                    <span className="mt-1.5 inline-block rounded border border-[var(--border)] bg-[var(--surface)] px-1.5 py-px text-[0.8125rem] text-[var(--ink-muted)]">
                       {t("bankCallsThis", { term: doc.term })}
                     </span>
                   ) : null}
                 </div>
 
                 {row.status === "checking" || row.status === "uploading" ? (
-                  <span className="flex flex-none items-center gap-1.5 rounded-full bg-[var(--color-sky-muted)] px-2.5 py-1 text-xs font-semibold text-[var(--color-sky-deep)]">
+                  <span className="flex flex-none items-center gap-1.5 rounded-full bg-[var(--color-sky-muted)] px-2.5 py-1 text-[0.8125rem] font-semibold text-[var(--color-sky-deep)]">
                     <Loader2
                       className="h-3 w-3 animate-spin"
                       aria-hidden="true"
@@ -424,12 +424,12 @@ export function PapersChecklist({
                   <button
                     type="button"
                     onClick={() => inputRefs.current[doc.type]?.click()}
-                    className="u-btn u-btn-primary min-h-[44px] flex-none px-4 text-[0.8125rem] font-semibold"
+                    className="u-btn u-btn-primary min-h-[44px] flex-none px-4 text-[0.875rem] font-semibold"
                   >
                     {t("replacePhoto")}
                   </button>
                 ) : row.status === "done" ? (
-                  <span className="flex-none rounded-full bg-[var(--success-muted)] px-2.5 py-1 text-xs font-semibold text-[var(--success)]">
+                  <span className="flex-none rounded-full bg-[var(--success-muted)] px-2.5 py-1 text-[0.8125rem] font-semibold text-[var(--success)]">
                     {klass === "saved" || row.pending
                       ? t("savedChip")
                       : t("checkedChip")}
@@ -438,7 +438,7 @@ export function PapersChecklist({
                   <button
                     type="button"
                     onClick={() => inputRefs.current[doc.type]?.click()}
-                    className="u-btn u-btn-primary min-h-[44px] flex-none px-4 text-[0.8125rem] font-semibold"
+                    className="u-btn u-btn-primary min-h-[44px] flex-none px-4 text-[0.875rem] font-semibold"
                   >
                     {t("addPhoto")}
                   </button>
@@ -464,10 +464,10 @@ export function PapersChecklist({
                   className="mt-2.5 border-t border-[var(--surface)] pt-2"
                   aria-live="polite"
                 >
-                  <p className="text-xs font-semibold text-[var(--color-sky-deep)]">
+                  <p className="text-[0.8125rem] font-semibold text-[var(--color-sky-deep)]">
                     {t("aiChecking")}
                   </p>
-                  <p className="mt-1 text-[0.71875rem] text-[var(--ink-muted)]">
+                  <p className="mt-1 text-[0.8125rem] text-[var(--ink-muted)]">
                     {t("aiCheckingSub")}
                   </p>
                 </div>
@@ -477,7 +477,7 @@ export function PapersChecklist({
                   className="mt-2.5 border-t border-[var(--surface)] pt-2"
                   aria-live="polite"
                 >
-                  <p className="text-xs font-semibold text-[var(--ink)]">
+                  <p className="text-[0.8125rem] font-semibold text-[var(--ink)]">
                     {t("savedHuman")}
                   </p>
                 </div>
@@ -485,7 +485,7 @@ export function PapersChecklist({
 
               {row.status === "done" ? (
                 <div
-                  className="mt-2.5 border-t border-[var(--surface)] pt-2 text-xs"
+                  className="mt-2.5 border-t border-[var(--surface)] pt-2 text-[0.8125rem]"
                   aria-live="polite"
                 >
                   {unreadable &&
@@ -531,7 +531,7 @@ export function PapersChecklist({
                     <button
                       type="button"
                       onClick={() => inputRefs.current[doc.type]?.click()}
-                      className="mt-1.5 cursor-pointer text-[0.71875rem] font-semibold text-[var(--color-sky-deep)] underline underline-offset-2"
+                      className="mt-1.5 cursor-pointer text-[0.8125rem] font-semibold text-[var(--color-sky-deep)] underline underline-offset-2"
                     >
                       {t("replaceDifferent")}
                     </button>
@@ -550,7 +550,7 @@ export function PapersChecklist({
       </div>
 
       <section className="rounded-[var(--radius-lg)] border border-dashed border-[var(--border-strong)] bg-[var(--surface-raised)]/60 px-4 py-3.5">
-        <p className="text-[0.84375rem] font-semibold text-[var(--ink)]">
+        <p className="text-[0.9375rem] font-semibold text-[var(--ink)]">
           {t("extrasTitle")}{" "}
           <span className="font-normal text-[var(--ink-faint)]">
             {t("optional")}
@@ -561,15 +561,15 @@ export function PapersChecklist({
             const row = rows[doc.type];
             return (
               <div key={doc.type} className="flex items-center gap-2.5">
-                <span className="flex-1 text-[0.8125rem] text-[var(--ink-muted)]">
+                <span className="flex-1 text-[0.875rem] text-[var(--ink-muted)]">
                   {doc.label}
                 </span>
                 {row.status === "done" ? (
-                  <span className="flex-none text-xs font-semibold text-[var(--success)]">
+                  <span className="flex-none text-[0.8125rem] font-semibold text-[var(--success)]">
                     {t("addedChip")}
                   </span>
                 ) : row.status === "uploading" || row.status === "checking" ? (
-                  <span className="flex flex-none items-center gap-1.5 text-xs font-semibold text-[var(--color-sky-deep)]">
+                  <span className="flex flex-none items-center gap-1.5 text-[0.8125rem] font-semibold text-[var(--color-sky-deep)]">
                     <Loader2
                       className="h-3 w-3 animate-spin"
                       aria-hidden="true"
@@ -580,7 +580,7 @@ export function PapersChecklist({
                   <button
                     type="button"
                     onClick={() => inputRefs.current[doc.type]?.click()}
-                    className="flex min-h-[44px] flex-none cursor-pointer items-center rounded-lg border border-[var(--border-strong)] bg-[var(--surface-raised)] px-3 text-xs font-semibold text-[var(--color-sky-deep)]"
+                    className="flex min-h-[44px] flex-none cursor-pointer items-center rounded-lg border border-[var(--border-strong)] bg-[var(--surface-raised)] px-3 text-[0.8125rem] font-semibold text-[var(--color-sky-deep)]"
                   >
                     {t("add")}
                     <span className="sr-only"> — {doc.label}</span>

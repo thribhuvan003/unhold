@@ -74,7 +74,7 @@ export function BottomTabBar() {
             <Icon width={23} height={23} strokeWidth={active ? 2 : 1.65} aria-hidden="true" />
             <span
               style={{
-                fontSize: '10.5px',
+                fontSize: '12px',
                 fontWeight: 600,
                 lineHeight: 1,
                 color,

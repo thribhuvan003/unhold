@@ -104,7 +104,7 @@ export function LetterPreview({
 
   if (!evidenceReady) {
     return (
-      <article className="u-card border-[var(--warn)]/30 bg-[var(--warn-muted)] p-4 text-sm text-[var(--ink)]">
+      <article className="u-card border-[var(--warn)]/30 bg-[var(--warn-muted)] p-4 text-[0.9375rem] text-[var(--ink)]">
         <p className="font-semibold">{t("papersFirstTitle")}</p>
         <p className="mt-1 text-[var(--ink-muted)]">{t("papersFirstBody")}</p>
         <a
@@ -123,7 +123,7 @@ export function LetterPreview({
       className="u-card animate-fade-up p-4"
     >
       <div className="mb-3.5 flex items-center justify-between gap-2">
-        <span className="type-mono-data rounded-md border border-[var(--error)]/30 bg-[var(--error-muted)] px-2.5 py-1 text-[0.6875rem] font-bold tracking-wide text-[var(--error)]">
+        <span className="type-mono-data rounded-md border border-[var(--error)]/30 bg-[var(--error-muted)] px-2.5 py-1 text-[0.8125rem] font-bold tracking-wide text-[var(--error)]">
           {t("draftOnly")}
         </span>
       </div>
@@ -131,7 +131,7 @@ export function LetterPreview({
       <div className="u-letter-disclaimer">{t("checkBeforeSend")}</div>
 
       {placeholdersMissing.length > 0 ? (
-        <div className="mb-3.5 rounded-[var(--radius-md)] border border-[var(--warn)]/30 bg-[var(--warn-muted)] px-3.5 py-3 text-sm text-[var(--ink)]">
+        <div className="mb-3.5 rounded-[var(--radius-md)] border border-[var(--warn)]/30 bg-[var(--warn-muted)] px-3.5 py-3 text-[0.9375rem] text-[var(--ink)]">
           <p className="font-semibold">{t("stillNeeded")}</p>
           <ul className="mt-1 list-inside list-disc space-y-0.5 text-[var(--ink-muted)]">
             {placeholdersMissing.map((p) => (
@@ -144,14 +144,14 @@ export function LetterPreview({
               </li>
             ))}
           </ul>
-          <p className="mt-2 text-xs text-[var(--ink-muted)]">
+          <p className="mt-2 text-[0.8125rem] text-[var(--ink-muted)]">
             {t("completeHint")}
           </p>
         </div>
       ) : null}
 
       {factSummary ? (
-        <p className="mb-3 rounded-[var(--radius-md)] bg-[var(--surface)] px-3 py-2 text-xs leading-relaxed text-[var(--ink-muted)]">
+        <p className="mb-3 rounded-[var(--radius-md)] bg-[var(--surface)] px-3 py-2 text-[0.8125rem] leading-relaxed text-[var(--ink-muted)]">
           <strong className="text-[var(--ink)]">{t("basedOn")}</strong>{" "}
           {factSummary}
         </p>
@@ -160,11 +160,11 @@ export function LetterPreview({
       <section aria-labelledby={`${bodyId}-summary`}>
         <h3
           id={`${bodyId}-summary`}
-          className="text-sm font-semibold text-[var(--ink)]"
+          className="text-[0.9375rem] font-semibold text-[var(--ink)]"
         >
           {t("summaryTitle")}
         </h3>
-        <ul className="mt-2 space-y-2 text-[0.8125rem] leading-normal text-[var(--ink-muted)]">
+        <ul className="mt-2 space-y-2 text-[0.875rem] leading-normal text-[var(--ink-muted)]">
           {asks.map((item) => (
             <li key={item} className="flex gap-2">
               <Check
@@ -177,7 +177,7 @@ export function LetterPreview({
         </ul>
       </section>
 
-      <p className="type-mono-data mt-3 text-xs text-ink-faint">
+      <p className="type-mono-data mt-3 text-[0.8125rem] text-ink-faint">
         {t("subject", { subject })}
       </p>
       <button
@@ -185,7 +185,7 @@ export function LetterPreview({
         aria-expanded={expanded}
         aria-controls={bodyId}
         onClick={() => setExpanded((open) => !open)}
-        className="u-btn u-btn-secondary mt-3 min-h-[44px] w-full justify-between text-sm font-semibold"
+        className="u-btn u-btn-secondary mt-3 min-h-[44px] w-full justify-between text-[0.9375rem] font-semibold"
       >
         {expanded ? t("hideFullDraft") : t("showFullDraft")}
         <ChevronDown
@@ -194,7 +194,7 @@ export function LetterPreview({
         />
       </button>
       {!expanded ? (
-        <p className="mt-2 text-xs text-[var(--ink-faint)]">
+        <p className="mt-2 text-[0.8125rem] text-[var(--ink-faint)]">
           {t("openToReview")}
         </p>
       ) : null}
@@ -202,7 +202,7 @@ export function LetterPreview({
       {expanded ? (
         <div id={bodyId} className="mt-3">
           <h3 className="sr-only">{t("fullDraftTitle")}</h3>
-          <pre className="u-letter-body overflow-x-auto text-[0.8125rem]">
+          <pre className="u-letter-body overflow-x-auto text-[0.875rem]">
             {body}
           </pre>
           {track ? <HindiLetterCompanion track={track} /> : null}
@@ -212,13 +212,13 @@ export function LetterPreview({
       {/* Review CTA stays visible collapsed — expand is for reading, not a hidden gate. */}
       <div className="mt-4 border-t border-[var(--surface)] pt-3.5">
         {isApproved ? (
-          <span className="inline-flex items-center gap-2 rounded-full bg-[var(--success-muted)] px-3 py-1 text-xs font-semibold text-[var(--success)]">
+          <span className="inline-flex items-center gap-2 rounded-full bg-[var(--success-muted)] px-3 py-1 text-[0.8125rem] font-semibold text-[var(--success)]">
             <Check className="h-3.5 w-3.5" aria-hidden="true" />
             {t("reviewedByYou")}
           </span>
         ) : (
           <>
-            <p className="text-sm leading-relaxed text-[var(--ink-muted)]">
+            <p className="text-[0.9375rem] leading-relaxed text-[var(--ink-muted)]">
               {t("readAndCheck")}
             </p>
             {gateBlocked ? (
@@ -262,7 +262,7 @@ export function LetterPreview({
               {t("iReviewed")}
             </Button>
             {placeholdersMissing.length > 0 ? (
-              <p className="mt-2 text-xs text-[var(--ink-faint)]">
+              <p className="mt-2 text-[0.8125rem] text-[var(--ink-faint)]">
                 {t("fillMissing")}
               </p>
             ) : null}

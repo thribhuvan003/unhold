@@ -90,17 +90,17 @@ export function AuthorityActionsCard({ l1Sent, fields }: AuthorityActionsCardPro
     >
       <p className="type-eyebrow">{t('eyebrow')}</p>
       <h2 className="type-display mt-1.5 text-lg text-[var(--ink)]">{t('title')}</h2>
-      <p className="mt-2 text-[0.84375rem] leading-relaxed text-[var(--ink-muted)]">{t('intro')}</p>
+      <p className="mt-2 text-[0.9375rem] leading-relaxed text-[var(--ink-muted)]">{t('intro')}</p>
 
       {/* Public citizen entry point — never link a citizen to the staff-only CFCFRMS login. */}
       <div className="mt-3 rounded-[var(--radius-md)] border border-[var(--color-sky)]/30 bg-[var(--color-sky-mist)] px-3.5 py-3">
-        <p className="text-[0.84375rem] font-semibold text-[var(--ink)]">{t('grmTitle')}</p>
-        <p className="mt-1 text-xs leading-relaxed text-[var(--ink-muted)]">{t('grmBody')}</p>
+        <p className="text-[0.9375rem] font-semibold text-[var(--ink)]">{t('grmTitle')}</p>
+        <p className="mt-1 text-[0.8125rem] leading-relaxed text-[var(--ink-muted)]">{t('grmBody')}</p>
         <a
           href={CYBERCRIME_CITIZEN_PORTAL_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="u-btn u-btn-secondary mt-2.5 flex min-h-[44px] w-full items-center justify-center gap-2 text-sm font-semibold no-underline"
+          className="u-btn u-btn-secondary mt-2.5 flex min-h-[44px] w-full items-center justify-center gap-2 text-[0.9375rem] font-semibold no-underline"
         >
           <ExternalLink className="h-4 w-4" aria-hidden="true" />
           {t('grmCta')}
@@ -109,36 +109,36 @@ export function AuthorityActionsCard({ l1Sent, fields }: AuthorityActionsCardPro
 
       {/* Authority representation */}
       <div className="mt-3 rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] px-3.5 py-3">
-        <p className="text-[0.84375rem] font-semibold text-[var(--ink)]">{t('ioTitle')}</p>
-        <p className="mt-1 text-xs leading-relaxed text-[var(--ink-muted)]">
+        <p className="text-[0.9375rem] font-semibold text-[var(--ink)]">{t('ioTitle')}</p>
+        <p className="mt-1 text-[0.8125rem] leading-relaxed text-[var(--ink-muted)]">
           {l1Sent ? t('ioBodyReady') : t('ioBodyEarly')}
         </p>
         {!l1Sent ? (
-          <p className="mt-2 text-xs font-medium text-[var(--saffron-deep,#b45309)]">{t('ioHintEarly')}</p>
+          <p className="mt-2 text-[0.8125rem] font-medium text-[var(--saffron-deep,#b45309)]">{t('ioHintEarly')}</p>
         ) : null}
 
         <button
           type="button"
           onClick={() => setShowLetter((v) => !v)}
-          className="u-btn u-btn-primary mt-2.5 flex min-h-[44px] w-full text-sm font-semibold"
+          className="u-btn u-btn-primary mt-2.5 flex min-h-[44px] w-full text-[0.9375rem] font-semibold"
         >
           {showLetter ? t('hideLetter') : t('showLetter')}
         </button>
 
         {showLetter ? (
           <div className="animate-fade-up mt-3">
-            <p className="text-xs font-semibold text-[var(--ink-faint)]">{t('subjectLabel')}</p>
-            <p className="mt-1 text-[0.8125rem] font-medium leading-snug text-[var(--ink)]">
+            <p className="text-[0.8125rem] font-semibold text-[var(--ink-faint)]">{t('subjectLabel')}</p>
+            <p className="mt-1 text-[0.875rem] font-medium leading-snug text-[var(--ink)]">
               {letter.subject}
             </p>
-            <pre className="mt-2 max-h-64 overflow-auto whitespace-pre-wrap rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface-raised)] p-3 font-serif text-[0.78125rem] leading-relaxed text-[var(--ink)]">
+            <pre className="mt-2 max-h-64 overflow-auto whitespace-pre-wrap rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface-raised)] p-3 font-serif text-[0.875rem] leading-relaxed text-[var(--ink)]">
               {letter.body}
             </pre>
             <div className="mt-2 flex flex-col gap-2">
               <button
                 type="button"
                 onClick={handleCopy}
-                className="u-btn u-btn-ghost flex min-h-[44px] w-full items-center justify-center gap-2 text-sm font-semibold"
+                className="u-btn u-btn-ghost flex min-h-[44px] w-full items-center justify-center gap-2 text-[0.9375rem] font-semibold"
               >
                 <Copy className="h-4 w-4" aria-hidden="true" />
                 {copied ? t('copied') : t('copy')}
@@ -147,7 +147,7 @@ export function AuthorityActionsCard({ l1Sent, fields }: AuthorityActionsCardPro
                 type="button"
                 onClick={handlePrint}
                 className={cn(
-                  'u-btn flex min-h-[44px] w-full items-center justify-center gap-2 text-sm font-semibold',
+                  'u-btn flex min-h-[44px] w-full items-center justify-center gap-2 text-[0.9375rem] font-semibold',
                   'u-btn-ghost',
                 )}
               >
@@ -155,7 +155,7 @@ export function AuthorityActionsCard({ l1Sent, fields }: AuthorityActionsCardPro
                 {t('print')}
               </button>
             </div>
-            <p className="mt-2 text-[0.71875rem] leading-relaxed text-[var(--ink-faint)]">
+            <p className="mt-2 text-[0.8125rem] leading-relaxed text-[var(--ink-faint)]">
               {t('youSend')}
             </p>
           </div>

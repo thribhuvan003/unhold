@@ -26,7 +26,7 @@ export function LegalPositionNote({ position, className }: LegalPositionNoteProp
   return (
     <div
       className={cn(
-        'rounded-[var(--radius-md)] border px-3 py-2.5 text-sm leading-relaxed',
+        'rounded-[var(--radius-md)] border px-3 py-2.5 text-[0.9375rem] leading-relaxed',
         contested || caution
           ? 'border-[var(--warn)]/30 bg-[var(--warn-muted)] text-[var(--ink)]'
           : 'border-[var(--success)]/25 bg-[var(--success-muted)] text-[var(--ink)]',
@@ -36,7 +36,7 @@ export function LegalPositionNote({ position, className }: LegalPositionNoteProp
       {claimHi ? (
         <>
           <p lang="hi">{claimHi}</p>
-          <p lang="en" className="mt-1 text-[0.75rem] leading-normal text-[var(--ink-muted)]">
+          <p lang="en" className="mt-1 text-[0.8125rem] leading-normal text-[var(--ink-muted)]">
             “{position.claim}”
           </p>
         </>
@@ -44,7 +44,7 @@ export function LegalPositionNote({ position, className }: LegalPositionNoteProp
         <p>{position.claim}</p>
       )}
 
-      <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.6875rem]">
+      <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.8125rem]">
         <span
           className={cn(
             'rounded-full px-2 py-0.5 font-bold uppercase tracking-wide',
@@ -66,11 +66,11 @@ export function LegalPositionNote({ position, className }: LegalPositionNoteProp
       </div>
 
       {noteHi ? (
-        <p lang="hi" className="mt-1.5 text-[0.75rem] leading-normal text-[var(--ink-muted)]">
+        <p lang="hi" className="mt-1.5 text-[0.8125rem] leading-normal text-[var(--ink-muted)]">
           {noteHi}
         </p>
       ) : position.note ? (
-        <p className="mt-1.5 text-[0.75rem] leading-normal text-[var(--ink-muted)]">{position.note}</p>
+        <p className="mt-1.5 text-[0.8125rem] leading-normal text-[var(--ink-muted)]">{position.note}</p>
       ) : null}
     </div>
   );

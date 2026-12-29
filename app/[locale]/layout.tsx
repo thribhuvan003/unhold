@@ -175,7 +175,7 @@ export default async function LocaleLayout({
           <BottomTabBar />
           <footer className="border-t border-border bg-surface pt-9 pb-28 sm:py-9">
             <div className="mx-auto max-w-5xl px-4 text-center sm:px-5">
-              <p className="mb-2 flex items-center justify-center gap-2 text-[0.78125rem] font-semibold">
+              <p className="mb-2 flex items-center justify-center gap-2 text-[0.875rem] font-semibold">
                 <Link
                   href="/legal/disclaimer"
                   className="text-[var(--color-sky-deep)] underline underline-offset-4 no-underline hover:underline"
@@ -201,7 +201,7 @@ export default async function LocaleLayout({
                   1930
                 </a>
               </p>
-              <p className="mt-1.5 text-[0.6875rem] leading-relaxed text-ink-faint">
+              <p className="mt-1.5 text-[0.8125rem] leading-relaxed text-ink-faint">
                 {t("builtFor")}
               </p>
             </div>

@@ -21,15 +21,15 @@ export function CourtTaxActionsCard({ track, l1Sent }: CourtTaxActionsCardProps)
       <h2 className="type-display mt-1.5 text-lg text-[var(--ink)]">
         {isCourt ? t('courtTitle') : t('taxTitle')}
       </h2>
-      <p className="mt-2 text-[0.84375rem] leading-relaxed text-[var(--ink-muted)]">
+      <p className="mt-2 text-[0.9375rem] leading-relaxed text-[var(--ink-muted)]">
         {isCourt ? t('courtBody') : t('taxBody')}
       </p>
-      <ol className="mt-3 flex list-decimal flex-col gap-2 pl-5 text-[0.84375rem] leading-relaxed text-[var(--ink)]">
+      <ol className="mt-3 flex list-decimal flex-col gap-2 pl-5 text-[0.9375rem] leading-relaxed text-[var(--ink)]">
         <li>{l1Sent ? t('step1Done') : t('step1')}</li>
         <li>{isCourt ? t('courtStep2') : t('taxStep2')}</li>
         <li>{t('step3')}</li>
       </ol>
-      <p className="mt-3 text-xs leading-relaxed text-[var(--ink-faint)]">{t('disclaimer')}</p>
+      <p className="mt-3 text-[0.8125rem] leading-relaxed text-[var(--ink-faint)]">{t('disclaimer')}</p>
     </section>
   );
 }

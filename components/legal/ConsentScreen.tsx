@@ -24,7 +24,7 @@ export function ConsentScreen({ onContinue, onBack }: ConsentScreenProps) {
       <button
         type="button"
         onClick={onBack}
-        className="min-h-[44px] cursor-pointer self-start border-none bg-transparent p-0 text-sm font-medium text-[var(--ink-muted)]"
+        className="min-h-[44px] cursor-pointer self-start border-none bg-transparent p-0 text-[0.9375rem] font-medium text-[var(--ink-muted)]"
       >
         {t('back')}
       </button>
@@ -40,37 +40,37 @@ export function ConsentScreen({ onContinue, onBack }: ConsentScreenProps) {
         {/* Progress framing: the consent screen is step 1 of a short journey,
             not a standalone legal wall. */}
         <ol
-          className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.6875rem] font-semibold text-[var(--ink-faint)]"
+          className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.8125rem] font-semibold text-[var(--ink-faint)]"
           aria-label={t('stepNote')}
         >
           <li className="flex items-center gap-1.5 text-[var(--color-sky-deep)]">
-            <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[var(--color-sky-deep)] text-[0.625rem] font-bold text-white">
+            <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[var(--color-sky-deep)] text-[0.8125rem] font-bold text-white">
               1
             </span>
             {t('flowConsent')}
           </li>
           <span aria-hidden="true">›</span>
           <li className="flex items-center gap-1.5">
-            <span className="flex h-4 w-4 items-center justify-center rounded-full border border-[var(--border-strong)] text-[0.625rem] font-bold">
+            <span className="flex h-4 w-4 items-center justify-center rounded-full border border-[var(--border-strong)] text-[0.8125rem] font-bold">
               2
             </span>
             {t('flowQuestions')}
           </li>
           <span aria-hidden="true">›</span>
           <li className="flex items-center gap-1.5">
-            <span className="flex h-4 w-4 items-center justify-center rounded-full border border-[var(--border-strong)] text-[0.625rem] font-bold">
+            <span className="flex h-4 w-4 items-center justify-center rounded-full border border-[var(--border-strong)] text-[0.8125rem] font-bold">
               3
             </span>
             {t('flowPlan')}
           </li>
         </ol>
 
-        <p className="mt-3 text-[0.84375rem] leading-relaxed text-[var(--ink-muted)]">{t('whatToExpect')}</p>
+        <p className="mt-3 text-[0.9375rem] leading-relaxed text-[var(--ink-muted)]">{t('whatToExpect')}</p>
         <details className="mt-3 rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface-raised)] px-3 py-2">
-          <summary className="cursor-pointer text-xs font-semibold text-[var(--color-sky-deep)]">
+          <summary className="cursor-pointer text-[0.8125rem] font-semibold text-[var(--color-sky-deep)]">
             {t('readDataDetails')}
           </summary>
-          <div className="mt-2 space-y-3 text-[0.8125rem] leading-relaxed text-[var(--ink-muted)]">
+          <div className="mt-2 space-y-3 text-[0.875rem] leading-relaxed text-[var(--ink-muted)]">
             <p>{t('intakeDisclaimer')}</p>
             <p>{t('aiProcessingDisclaimer')}</p>
           </div>
@@ -93,7 +93,7 @@ export function ConsentScreen({ onContinue, onBack }: ConsentScreenProps) {
         >
           {t('agreeAi')}
         </ConsentRow>
-        <p className="mt-2 text-xs leading-relaxed text-[var(--ink-faint)]">{t('aiSkipNote')}</p>
+        <p className="mt-2 text-[0.8125rem] leading-relaxed text-[var(--ink-faint)]">{t('aiSkipNote')}</p>
 
         <button
           type="button"
@@ -103,7 +103,7 @@ export function ConsentScreen({ onContinue, onBack }: ConsentScreenProps) {
           disabled={!accepted}
           aria-disabled={!accepted}
           className={cn(
-            'mt-4 min-h-[50px] w-full rounded-[var(--radius-md)] border-none text-[0.9375rem] font-semibold text-white shadow-[0_2px_8px_rgba(79,163,212,0.28)] transition-colors',
+            'mt-4 min-h-[50px] w-full rounded-[var(--radius-md)] border-none text-[1rem] font-semibold text-white shadow-[0_2px_8px_rgba(79,163,212,0.28)] transition-colors',
             accepted
               ? 'cursor-pointer bg-[var(--color-sky)] hover:bg-[var(--color-sky-deep)]'
               : 'cursor-not-allowed bg-[var(--border-strong)]',
@@ -145,7 +145,7 @@ function ConsentRow({
       <span
         aria-hidden="true"
         className={cn(
-          'mt-px flex h-5 w-5 flex-none items-center justify-center rounded-[5px] border text-[0.8125rem] font-bold text-white',
+          'mt-px flex h-5 w-5 flex-none items-center justify-center rounded-[5px] border text-[0.875rem] font-bold text-white',
           checked
             ? 'border-[var(--success)] bg-[var(--success)]'
             : 'border-[var(--border-strong)] bg-[var(--surface-raised)]',
@@ -153,10 +153,10 @@ function ConsentRow({
       >
         {checked ? '✓' : ''}
       </span>
-      <span className="text-[0.84375rem] leading-relaxed text-[var(--ink)]">
+      <span className="text-[0.9375rem] leading-relaxed text-[var(--ink)]">
         {children}
         {optional ? (
-          <span className="ml-2 inline-block rounded-full border border-[var(--border)] bg-[var(--surface)] px-2 py-px align-middle text-[0.65625rem] font-bold uppercase tracking-wide text-[var(--ink-faint)]">
+          <span className="ml-2 inline-block rounded-full border border-[var(--border)] bg-[var(--surface)] px-2 py-px align-middle text-[0.8125rem] font-bold uppercase tracking-wide text-[var(--ink-faint)]">
             {optionalLabel}
           </span>
         ) : null}

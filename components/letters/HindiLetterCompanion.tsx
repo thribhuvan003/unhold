@@ -15,13 +15,13 @@ export function HindiLetterCompanion({ track }: { track: UnfreezeTrack }) {
       lang="hi"
       className="mt-4 rounded-[var(--radius-md)] border border-dashed border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-3"
     >
-      <p className="text-[0.6875rem] font-bold uppercase tracking-wide text-[var(--ink-faint)]">
+      <p className="text-[0.8125rem] font-bold uppercase tracking-wide text-[var(--ink-faint)]">
         {HINDI_COMPANION_LABEL}
       </p>
-      <p className="mt-2 text-[0.8125rem] leading-relaxed text-[var(--ink-muted)]">
+      <p className="mt-2 text-[0.875rem] leading-relaxed text-[var(--ink-muted)]">
         {companion.intro}
       </p>
-      <ul className="mt-2 list-disc space-y-1 pl-4 text-[0.8125rem] leading-relaxed text-[var(--ink-muted)]">
+      <ul className="mt-2 list-disc space-y-1 pl-4 text-[0.875rem] leading-relaxed text-[var(--ink-muted)]">
         {companion.asks.map((ask, i) => (
           <li key={i}>{ask}</li>
         ))}
