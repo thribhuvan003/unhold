@@ -30,7 +30,7 @@ const TABS = [
 ] as const;
 
 const ACTIVE_COLOR = 'var(--color-sky-deep)';
-const INACTIVE_COLOR = '#9aa1a9';
+const INACTIVE_COLOR = 'var(--color-ink-faint)';
 
 export function BottomTabBar() {
   const pathname = usePathname() ?? '';

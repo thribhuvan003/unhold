@@ -55,7 +55,6 @@ export function SiteHeader() {
       <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-3 px-4 sm:gap-4 sm:px-5">
         <Link
           href="/"
-          aria-label={brand.publicName}
           className={cn(
             "u-nav-brand group shrink-0",
             onHome && "u-nav-brand-active",

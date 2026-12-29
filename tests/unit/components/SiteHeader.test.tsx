@@ -51,7 +51,7 @@ describe("SiteHeader", () => {
     const html = render(<SiteHeader />);
     expect(html).toContain("u-nav-brand-active");
     expect(html).toContain('aria-current="page"');
-    expect(html).toContain(`aria-label="${brand.publicName}"`);
+    expect(html).toContain(`>${brand.publicName}</span>`);
   });
 
   it("emphasizes report CTA when on home", () => {
