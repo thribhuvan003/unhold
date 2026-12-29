@@ -1,122 +1,54 @@
 # Unhold
 
-**Case workspace for bank-account and UPI freezes in India.**
+**A case workspace for frozen bank and UPI accounts in India.** Record what the bank said, keep the papers together, and get a letter draft to review and send yourself.
 
-| | |
-|---|---|
-| **Home** | [unhold.live](https://www.unhold.live) |
-| **Demo** (no account) | [unhold.live/demo](https://www.unhold.live/demo) |
+[Live site](https://www.unhold.live) · [Demo, no account needed](https://www.unhold.live/demo) · [हिन्दी](https://www.unhold.live/hi)
 
 [![CI](https://github.com/thribhuvan003/unhold/actions/workflows/ci.yml/badge.svg)](https://github.com/thribhuvan003/unhold/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-You record what the bank told you, keep papers in one place, and prepare a letter draft. **You review and send everything yourself.** Unhold never emails a bank or authority, and never promises an unfreeze.
+![Unhold home page](docs/screenshots/home-en.png)
 
-If money is being stolen right now: **1930**.
+Unhold never contacts a bank and never promises an unfreeze. It is not a law firm, a bank product or a government service. If money is being stolen right now, call **1930**.
 
----
+## The problem
 
-## Problem
+The bank's SMS is vague, nobody says which papers are needed, and the next step is unclear. Some people do nothing. Others pay "unfreeze agents".
 
-A freeze hits with unclear SMS language, missing documents, and no clear “what next.” People either freeze (do nothing) or pay random “unfreeze agents.”
+## How it works
 
-Unhold is a **structured case file** for that moment: facts → papers → draft → proof of send → next step. It is not a law firm, bank product, or government service.
-
----
-
-## User journey
-
-```text
-Guest start → intake facts → upload papers → draft letter
-    → you edit & send → mark sent + proof photo → optional next level
-```
-
-| Stage | System | User |
+| Step | You | Unhold |
 | --- | --- | --- |
-| Intake | Short questions → structured case record | Answer in plain language |
-| Papers | Private storage, SHA-256 confirm, readability flags | Upload; re-read every file |
-| Letter | Case-aware draft (templates always work) | Fill blanks, copy / print / mail |
-| Escalation | Later levels locked until prior send-proof exists | Mark sent with proof |
-| Follow-up | Optional reminders if opted in | Keep acknowledgements |
+| 1. Facts | Answer short questions | Builds a structured case |
+| 2. Papers | Upload the notice and documents | Stores them privately and flags unreadable ones |
+| 3. Letter | Fill the blanks and review | Drafts it. If your amount and the notice differ, it asks which is right |
+| 4. Send | Send it yourself and keep the proof | Opens the next letter only after that proof |
+| 5. Follow up | Opt in to reminders | Reminds you when a reply is due |
 
-Product rules: [`docs/PRODUCT_AND_SAFETY.md`](docs/PRODUCT_AND_SAFETY.md).
-
----
+The full rules are in [Product and safety](docs/PRODUCT_AND_SAFETY.md).
 
 ## Architecture
 
 ![Unhold architecture](docs/architecture.svg)
 
-Application tables and RPCs are **not** granted to `anon` / `authenticated`. The browser client is for **auth only**. Case data goes through server routes after access checks.
+Next.js 16, React 19 and TypeScript on Vercel (Mumbai), with Supabase Postgres and private storage.
 
-### Request path (simplified)
-
-1. Guest or user hits UI under `app/[locale]/…`
-2. Mutations go to `/api/v1/...` with session or guest JWT
-3. Route checks ownership / guest access → service-role Supabase client
-4. Side work (OCR, draft) enqueues `agent_jobs`; cron + request-time kick drain the queue
-5. State changes go through guarded transitions (TypeScript + SQL `transition_case`)
-
-### Design decisions
-
-| Choice | Why |
+| Decision | Why |
 | --- | --- |
-| No auto-send to banks | Legal + trust; user owns every send |
-| Guest + recovery code | Low friction when someone is stressed |
-| Proof gates | L2/L3 unlock only after prior send proof |
-| Job reclaim | Hobby functions can time out; work must not stick forever |
-| Template fallback | Letter path works if a model provider is down |
-| EN + HI | Real users in India |
-| Region `bom1` | Latency and India-first deploy |
+| Case tables are closed to the browser | Every read and write passes an access check on the server |
+| AI is opt-in, with plain templates behind it | A letter still works if a model is down or refused |
+| Jobs run from a Postgres queue | Serverless functions time out, so stuck jobs are retried or set aside |
+| No sending code for banks | The user owns every letter. CI fails if auto-send code appears |
 
-### Stack
+## Checking the AI
 
-| Layer | Tech |
+| Command | What it measures |
 | --- | --- |
-| UI | Next.js 16, React 19, TypeScript (strict), next-intl |
-| API | App Router route handlers (`/api/v1`) |
-| Data | Supabase Postgres, private Storage, RLS |
-| Jobs | Postgres queue + GitHub Actions (5m) + kick on enqueue |
-| Host | Vercel, Mumbai (`bom1`) |
-| Tests | Vitest (unit + contract), Playwright (e2e smoke) |
+| `pnpm eval:judge` | Whether the judge itself is reliable, using explanations with planted mistakes |
+| `pnpm eval:notice` | Right freeze reason, wrong amounts, invented legal claims |
+| `pnpm eval:consistency` | Whether the same notice gets the same answer every time |
 
----
-
-## Repository structure
-
-```text
-unhold/
-├── app/
-│   ├── [locale]/          # Pages (en default; hi at /hi/…)
-│   ├── api/v1/            # Versioned HTTP API
-│   └── healthz/           # Uptime JSON
-├── components/            # Case UI (papers, letters, intake, …)
-├── lib/
-│   ├── agents/            # Intake, verifier, drafter, evidence, monitor
-│   ├── api/               # Authz, errors, response helpers
-│   ├── escalations/       # Deterministic proof gates
-│   ├── jobs/              # Enqueue, process, reclaim, kick
-│   ├── evidence/          # Hash, mime, compress
-│   ├── state-machine/     # Case status rules (TS; SQL is source of truth)
-│   └── …                  # auth, banks, legal, llm, ratelimit, …
-├── messages/              # en.json · hi.json
-├── supabase/
-│   └── migrations/        # Schema, policies, transition_case, storage
-├── tests/
-│   ├── unit/
-│   ├── contract/
-│   └── e2e/
-├── docs/                  # Safety contract, deploy notes
-├── config/                # Env key catalogue
-├── scripts/               # verify-no-auto-send, evals
-├── proxy.ts               # Locale + healthz routing
-├── vercel.json
-└── package.json
-```
-
-Root config only: `next.config.ts`, `tsconfig.json`, `vitest.config.ts`, `playwright.config.ts`, `eslint.config.mjs`, `.env.example`, `LICENSE`, `SECURITY.md`, `CONTRIBUTING.md`.
-
----
+The judge is a different model from the one that writes. It caught 8 of 8 planted mistakes and flagged none of the 6 correct explanations. The last two commands create cases, so point them at a test database.
 
 ## Run locally
 
@@ -138,26 +70,21 @@ pnpm test:e2e:smoke   # Playwright
 
 Env keys: [`config/VERCEL_ENV_KEYS.md`](config/VERCEL_ENV_KEYS.md).
 
----
+## Repository layout
 
-## Security (short)
-
-- No service-role key in the browser
-- Server checks case access before data operations
-- Private evidence buckets; size and type limits
-- Optional document AI only with consent; non-AI path still works
-- Report issues privately: [`SECURITY.md`](SECURITY.md)
-
----
+| Path | Contents |
+| --- | --- |
+| [`app`](app) | Pages in English and Hindi, and the `/api/v1` routes |
+| [`components`](components) | Case, papers and letter screens |
+| [`lib/agents`](lib/agents) | Intake, document checks, drafting, evidence and follow-up |
+| [`lib/jobs`](lib/jobs) | Queue: claim, retry, dead-letter |
+| [`supabase/migrations`](supabase/migrations) | Schema, access rules and status changes |
+| [`scripts`](scripts) | AI evals, the retrieval corpus and the auto-send guard |
+| [`tests`](tests) | Unit, contract and browser tests |
+| [`docs`](docs) | Safety rules, deployment and research notes |
 
 ## Status
 
-Public beta **0.1.0**. Extraction can be wrong. Guidance can go stale. Only the bank and ordering authority decide if an account moves.
+Public beta. Extraction can be wrong and guidance can go out of date. Only the bank and the authority that ordered the hold can release an account.
 
----
-
-## Author
-
-[thribhuvan003](https://github.com/thribhuvan003) · [CONTRIBUTING.md](CONTRIBUTING.md)
-
-MIT License
+[Contributing](CONTRIBUTING.md) · [Report a security issue](SECURITY.md) · [MIT License](LICENSE)
