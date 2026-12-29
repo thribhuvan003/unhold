@@ -46,7 +46,6 @@ export default async function HomePage({ params }: Props) {
   const t = await getTranslations("HomePage");
   const steps = t.raw("steps") as { title: string; desc: string }[];
   const stories = t.raw("stories") as { who: string; line: string }[];
-  const otherLocale = locale === "hi" ? "en" : "hi";
   const isHi = locale === "hi";
 
   const jsonLd = [
@@ -119,10 +118,10 @@ export default async function HomePage({ params }: Props) {
       <section className="u-hero animate-fade-up px-5 py-6">
         <div className="relative z-[1]">
           <p className="type-eyebrow">{t("eyebrow")}</p>
-          <h1 className="type-display-xl mt-2.5 text-[1.8125rem] leading-[1.06]">
+          <h1 className="type-display-xl mt-2.5 text-[2rem] leading-[1.08] lg:text-[2.625rem]">
             {t("title")}
           </h1>
-          <p className="mt-3 text-[0.9375rem] leading-relaxed text-[var(--ink-muted)]">
+          <p className="mt-3 text-[1rem] leading-relaxed text-[var(--ink-muted)]">
             {t.rich("intro", {
               strong: (chunks) => (
                 <strong className="text-[var(--ink)]">{chunks}</strong>
@@ -137,67 +136,39 @@ export default async function HomePage({ params }: Props) {
           </Link>
           <Link
             href="/my-case"
-            className="u-btn u-btn-ghost mt-2.5 flex min-h-[44px] w-full text-sm font-medium"
+            className="u-btn u-btn-ghost mt-2.5 flex min-h-[44px] w-full text-[0.9375rem] font-medium"
           >
             {t("openCaseCta")}
           </Link>
           <Link
             href="/open-case"
-            className="mt-2 block min-h-[44px] text-center text-[0.8125rem] font-semibold text-[var(--ink-muted)] no-underline"
+            className="mt-2 block min-h-[44px] text-center text-[0.875rem] font-semibold text-[var(--ink-muted)] no-underline"
           >
             {t("recoverCta")}
-          </Link>
-          <Link
-            href="/"
-            locale={otherLocale}
-            lang={otherLocale}
-            className="mt-3 block min-h-[44px] text-center text-sm font-semibold text-[var(--color-sky-deep)] no-underline"
-          >
-            {t("otherLangCta")}
           </Link>
         </div>
       </section>
 
-      {/* Product preview (desktop): show the plan + a draft-letter excerpt so a
-          visitor sees the output before starting. Hidden on mobile, where the
-          worked-example block below already fills this role. */}
-      <aside className="hidden animate-fade-up stagger-1 lg:block">
-        <div className="u-card p-5">
-          <p className="type-eyebrow">{t("previewLabel")}</p>
-          <div className="mt-3 rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] p-3">
-            <p className="text-[0.8125rem] font-bold text-[var(--ink)]">
-              {t("previewPlanTitle")}
-            </p>
-            <ol className="mt-2 flex flex-col gap-1.5">
-              {steps.map((step, i) => (
-                <li
-                  key={i}
-                  className="flex items-center gap-2 text-[0.78125rem] text-[var(--ink-muted)]"
-                >
-                  <span className="flex h-5 w-5 flex-none items-center justify-center rounded-full bg-[var(--color-sky-mist)] text-[0.6875rem] font-bold text-[var(--color-sky-deep)]">
-                    {i + 1}
-                  </span>
+      <section className="u-card animate-fade-up stagger-1 px-4 py-4">
+        <p className="type-eyebrow">{t("howItWorksLabel")}</p>
+        <div className="mt-3 flex flex-col gap-2.5">
+          {steps.map((step, i) => (
+            <div key={i} className="flex items-start gap-3">
+              <span className="flex h-[26px] w-[26px] flex-none items-center justify-center rounded-full bg-[var(--color-sky-mist)] text-[0.875rem] font-bold text-[var(--color-sky-deep)]">
+                {i + 1}
+              </span>
+              <div className="min-w-0">
+                <p className="mt-0.5 text-[0.9375rem] font-semibold text-[var(--ink)]">
                   {step.title}
-                </li>
-              ))}
-            </ol>
-          </div>
-          <div className="mt-3 rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] p-3">
-            <p className="text-[0.8125rem] font-bold text-[var(--ink)]">
-              {t("previewLetterTitle")}
-            </p>
-            <p className="type-mono-data mt-1.5 text-[0.75rem] leading-relaxed text-[var(--ink-faint)]">
-              {t("previewLetterExcerpt")}
-            </p>
-          </div>
-          <Link
-            href="/demo"
-            className="mt-3 inline-block text-[0.8125rem] font-semibold text-[var(--color-sky-deep)] no-underline"
-          >
-            {t("demoTitle")} →
-          </Link>
+                </p>
+                <p className="mt-px text-[0.875rem] leading-normal text-[var(--ink-faint)]">
+                  {step.desc}
+                </p>
+              </div>
+            </div>
+          ))}
         </div>
-      </aside>
+      </section>
       </div>
 
       <div className="mt-4 flex flex-col gap-4 lg:mx-auto lg:mt-8 lg:max-w-2xl">
@@ -215,10 +186,10 @@ export default async function HomePage({ params }: Props) {
           ▶
         </span>
         <span className="flex-1">
-          <span className="block text-[0.9375rem] font-bold text-white">
+          <span className="block text-[1rem] font-bold text-white">
             {t("demoTitle")}
           </span>
-          <span className="mt-0.5 block text-[0.8125rem] leading-normal text-white/80">
+          <span className="mt-0.5 block text-[0.875rem] leading-normal text-white/80">
             {t("demoDesc")}
           </span>
         </span>
@@ -228,27 +199,6 @@ export default async function HomePage({ params }: Props) {
       </Link>
 
       <section className="u-card animate-fade-up stagger-1 px-4 py-4">
-        <p className="type-eyebrow">{t("howItWorksLabel")}</p>
-        <div className="mt-3 flex flex-col gap-2.5">
-          {steps.map((step, i) => (
-            <div key={i} className="flex items-start gap-3">
-              <span className="flex h-[26px] w-[26px] flex-none items-center justify-center rounded-full bg-[var(--color-sky-mist)] text-[0.8125rem] font-bold text-[var(--color-sky-deep)]">
-                {i + 1}
-              </span>
-              <div className="min-w-0">
-                <p className="mt-0.5 text-sm font-semibold text-[var(--ink)]">
-                  {step.title}
-                </p>
-                <p className="mt-px text-[0.78125rem] leading-normal text-[var(--ink-faint)]">
-                  {step.desc}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="u-card animate-fade-up stagger-1 px-4 py-4">
         <p className="type-eyebrow">{t("storiesLabel")}</p>
         <div className="mt-3 flex flex-col gap-2.5">
           {stories.map((s) => (
@@ -256,22 +206,22 @@ export default async function HomePage({ params }: Props) {
               key={s.who}
               className="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5"
             >
-              <p className="text-[0.8125rem] font-bold text-[var(--ink)]">
+              <p className="text-[0.875rem] font-bold text-[var(--ink)]">
                 {s.who}
               </p>
-              <p className="mt-1 text-[0.78125rem] leading-relaxed text-[var(--ink-muted)]">
+              <p className="mt-1 text-[0.875rem] leading-relaxed text-[var(--ink-muted)]">
                 {s.line}
               </p>
             </div>
           ))}
         </div>
-        <p className="mt-3 text-[0.6875rem] leading-relaxed text-[var(--ink-faint)]">
+        <p className="mt-3 text-[0.8125rem] leading-relaxed text-[var(--ink-faint)]">
           {t("storiesFoot")}
         </p>
       </section>
 
       <section className="animate-fade-up stagger-2 rounded-[var(--radius-lg)] border border-[var(--saffron)]/35 bg-[var(--warn-muted)] px-4 py-3.5">
-        <p className="text-[0.8125rem] leading-relaxed text-[var(--ink)]">
+        <p className="text-[0.875rem] leading-relaxed text-[var(--ink)]">
           {t.rich("goodToKnow", {
             strong: (chunks) => <strong>{chunks}</strong>,
             helpline: (chunks) => (
@@ -288,15 +238,15 @@ export default async function HomePage({ params }: Props) {
 
       <section className="u-card animate-fade-up stagger-2 px-4 py-3.5">
         <p className="type-eyebrow">{t("founderEyebrow")}</p>
-        <p className="mt-1.5 text-[0.875rem] font-semibold text-[var(--ink)]">
+        <p className="mt-1.5 text-[0.9375rem] font-semibold text-[var(--ink)]">
           {t("founderTitle")}
         </p>
-        <p className="mt-1.5 text-[0.78125rem] leading-relaxed text-[var(--ink-muted)]">
+        <p className="mt-1.5 text-[0.875rem] leading-relaxed text-[var(--ink-muted)]">
           {t("founderBody")}
         </p>
         <Link
           href="/legal/disclaimer"
-          className="mt-2 inline-block text-[0.78125rem] font-semibold text-[var(--color-sky-deep)] no-underline"
+          className="mt-2 inline-block text-[0.875rem] font-semibold text-[var(--color-sky-deep)] no-underline"
         >
           {t("founderDisclaimerLink")}
         </Link>
@@ -306,7 +256,7 @@ export default async function HomePage({ params }: Props) {
           a one-line link, not a full card. */}
       <Link
         href="/guides/sop-2026"
-        className="animate-fade-up stagger-3 block px-1 text-[0.8125rem] font-semibold text-[var(--color-sky-deep)] no-underline"
+        className="animate-fade-up stagger-3 block px-1 text-[0.875rem] font-semibold text-[var(--color-sky-deep)] no-underline"
       >
         {t("rightsLink")}
       </Link>

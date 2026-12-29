@@ -62,10 +62,10 @@ export default async function DemoPage({ params }: Props) {
         <h1 className="type-display-xl mt-1.5 text-[1.625rem] leading-tight">
           {t("title")}
         </h1>
-        <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-[var(--ink-muted)]">
+        <p className="mt-2.5 text-[1rem] leading-relaxed text-[var(--ink-muted)]">
           {t("intro")}
         </p>
-        <p className="mt-3 rounded-[var(--radius-md)] border border-[var(--saffron)]/35 bg-[var(--warn-muted)] px-3 py-2 text-xs leading-relaxed text-[var(--ink-muted)]">
+        <p className="mt-3 rounded-[var(--radius-md)] border border-[var(--saffron)]/35 bg-[var(--warn-muted)] px-3 py-2 text-[0.8125rem] leading-relaxed text-[var(--ink-muted)]">
           {t("sampleNote")}
         </p>
       </div>
@@ -77,7 +77,7 @@ export default async function DemoPage({ params }: Props) {
         <h2 id="demo-truth-title" className="type-eyebrow text-[var(--color-sky-deep)]">
           {t("truthTitle")}
         </h2>
-        <ul className="mt-3 list-disc space-y-2 pl-4 text-[0.8125rem] leading-relaxed text-[var(--ink-muted)]">
+        <ul className="mt-3 list-disc space-y-2 pl-4 text-[0.875rem] leading-relaxed text-[var(--ink-muted)]">
           {truthPoints.map((point) => (
             <li key={point}>{point}</li>
           ))}
@@ -94,14 +94,14 @@ export default async function DemoPage({ params }: Props) {
         <ol className="mt-3 space-y-3">
           {proofSteps.map((step, index) => (
             <li key={step.label} className="flex gap-3">
-              <span className="type-mono-data flex h-7 w-7 flex-none items-center justify-center rounded-full bg-[var(--color-sky-mist)] text-xs font-bold text-[var(--color-sky-deep)]">
+              <span className="type-mono-data flex h-7 w-7 flex-none items-center justify-center rounded-full bg-[var(--color-sky-mist)] text-[0.8125rem] font-bold text-[var(--color-sky-deep)]">
                 {index + 1}
               </span>
               <div className="min-w-0">
                 <p className="type-eyebrow text-[var(--color-sky-deep)]">
                   {step.label}
                 </p>
-                <p className="mt-0.5 text-[0.8125rem] leading-normal text-[var(--ink-muted)]">
+                <p className="mt-0.5 text-[0.875rem] leading-normal text-[var(--ink-muted)]">
                   {step.text}
                 </p>
               </div>
@@ -116,7 +116,7 @@ export default async function DemoPage({ params }: Props) {
       {/* 2. The actual, scenario-aware letter */}
       <div className="animate-fade-up">
         <h2 className="type-display text-[1.3125rem]">{t("letterTitle")}</h2>
-        <p className="mt-1.5 text-[0.8125rem] leading-normal text-[var(--ink-muted)]">
+        <p className="mt-1.5 text-[0.875rem] leading-normal text-[var(--ink-muted)]">
           {t("letterDesc")}
         </p>
       </div>
@@ -144,7 +144,7 @@ export default async function DemoPage({ params }: Props) {
           {t("sourcesTitle")}
           <span aria-hidden="true" className="text-[var(--ink-faint)]">＋</span>
         </summary>
-        <p className="mt-2 text-[0.8125rem] leading-relaxed text-[var(--ink-muted)]">
+        <p className="mt-2 text-[0.875rem] leading-relaxed text-[var(--ink-muted)]">
           {t("sourcesDesc")}
         </p>
         <div className="mt-2.5">
@@ -164,7 +164,7 @@ export default async function DemoPage({ params }: Props) {
           <p className="type-display text-[1.25rem] text-[var(--ink)]">
             {t("ctaTitle")}
           </p>
-          <p className="mt-2 text-[0.9375rem] leading-relaxed text-[var(--ink-muted)]">
+          <p className="mt-2 text-[1rem] leading-relaxed text-[var(--ink-muted)]">
             {t("ctaBody")}
           </p>
           <Link
@@ -175,7 +175,7 @@ export default async function DemoPage({ params }: Props) {
           </Link>
           <Link
             href="/"
-            className="u-btn u-btn-ghost mt-2.5 flex min-h-[44px] w-full text-sm font-medium"
+            className="u-btn u-btn-ghost mt-2.5 flex min-h-[44px] w-full text-[0.9375rem] font-medium"
           >
             {t("backHome")}
           </Link>

@@ -14,7 +14,7 @@ export default async function CaseDeletedPage({ params }: Props) {
       <div className="u-card px-5 py-7 text-center">
         <ShieldCheck className="mx-auto h-9 w-9 text-[var(--success)]" aria-hidden="true" />
         <h1 className="type-display-xl mt-3 text-2xl">{t('confirmationTitle')}</h1>
-        <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">
+        <p className="mt-2 text-[0.9375rem] leading-relaxed text-[var(--ink-muted)]">
           {t('confirmationBody')}
         </p>
         <Link href="/" className="u-btn u-btn-primary mt-5 inline-flex min-h-[46px] items-center px-5">

@@ -110,7 +110,7 @@ export function DataRightsCard({ caseId, publicId }: DataRightsCardProps) {
       <div className="border-b border-[var(--border)] bg-[var(--color-sky-mist)]/50 px-4 py-3.5">
         <p className="type-eyebrow text-[var(--color-sky-deep)]">{t('eyebrow')}</p>
         <h2 className="type-display mt-1 text-[1.0625rem]">{t('title')}</h2>
-        <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-muted)]">{t('intro')}</p>
+        <p className="mt-1.5 text-[0.8125rem] leading-relaxed text-[var(--ink-muted)]">{t('intro')}</p>
       </div>
 
       <div className="flex flex-col gap-3 p-4">
@@ -118,7 +118,7 @@ export function DataRightsCard({ caseId, publicId }: DataRightsCardProps) {
           type="button"
           onClick={downloadData}
           disabled={exportState === 'working'}
-          className="u-btn u-btn-ghost flex min-h-[46px] w-full items-center justify-center gap-2 text-sm font-semibold disabled:opacity-50"
+          className="u-btn u-btn-ghost flex min-h-[46px] w-full items-center justify-center gap-2 text-[0.9375rem] font-semibold disabled:opacity-50"
         >
           {exportState === 'working' ? (
             <>
@@ -134,12 +134,12 @@ export function DataRightsCard({ caseId, publicId }: DataRightsCardProps) {
         </button>
 
         {exportState === 'ready' ? (
-          <p role="status" className="text-xs font-medium text-[var(--success)]">
+          <p role="status" className="text-[0.8125rem] font-medium text-[var(--success)]">
             {t('downloadReady')}
           </p>
         ) : null}
         {exportState === 'queued' ? (
-          <p role="status" className="text-xs leading-relaxed text-[var(--ink-muted)]">
+          <p role="status" className="text-[0.8125rem] leading-relaxed text-[var(--ink-muted)]">
             {t('downloadQueued')}
           </p>
         ) : null}
@@ -152,7 +152,7 @@ export function DataRightsCard({ caseId, publicId }: DataRightsCardProps) {
                 setShowErase(true);
                 setError(null);
               }}
-              className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[var(--radius-md)] border border-[var(--error)]/30 bg-[var(--error-muted)] px-3 text-sm font-semibold text-[var(--error)]"
+              className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[var(--radius-md)] border border-[var(--error)]/30 bg-[var(--error-muted)] px-3 text-[0.9375rem] font-semibold text-[var(--error)]"
             >
               <Trash2 className="h-4 w-4" aria-hidden="true" />
               {t('showErase')}
@@ -161,13 +161,13 @@ export function DataRightsCard({ caseId, publicId }: DataRightsCardProps) {
 
           {showErase && !erasureFinished ? (
             <div className="rounded-[var(--radius-md)] border border-[var(--error)]/30 bg-[var(--error-muted)] p-3.5">
-              <p className="flex items-center gap-2 text-[0.84375rem] font-semibold text-[var(--ink)]">
+              <p className="flex items-center gap-2 text-[0.9375rem] font-semibold text-[var(--ink)]">
                 <AlertTriangle className="h-4 w-4 text-[var(--error)]" aria-hidden="true" />
                 {t('eraseTitle')}
               </p>
-              <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-muted)]">{t('eraseBody')}</p>
+              <p className="mt-1.5 text-[0.8125rem] leading-relaxed text-[var(--ink-muted)]">{t('eraseBody')}</p>
               <label className="mt-3 block">
-                <span className="text-xs font-semibold text-[var(--ink)]">{t('confirmLabel', { publicId })}</span>
+                <span className="text-[0.8125rem] font-semibold text-[var(--ink)]">{t('confirmLabel', { publicId })}</span>
                 <input
                   type="text"
                   value={confirmation}
@@ -180,7 +180,7 @@ export function DataRightsCard({ caseId, publicId }: DataRightsCardProps) {
                   aria-describedby="data-rights-confirmation-hint"
                 />
               </label>
-              <p id="data-rights-confirmation-hint" className="mt-1.5 text-[0.6875rem] leading-relaxed text-[var(--ink-faint)]">
+              <p id="data-rights-confirmation-hint" className="mt-1.5 text-[0.8125rem] leading-relaxed text-[var(--ink-faint)]">
                 {t('eraseHint')}
               </p>
               <div className="mt-3 flex gap-2">
@@ -190,7 +190,7 @@ export function DataRightsCard({ caseId, publicId }: DataRightsCardProps) {
                     setShowErase(false);
                     setConfirmation('');
                   }}
-                  className="u-btn u-btn-ghost min-h-[44px] flex-1 px-3 text-sm font-semibold"
+                  className="u-btn u-btn-ghost min-h-[44px] flex-1 px-3 text-[0.9375rem] font-semibold"
                 >
                   {t('cancel')}
                 </button>
@@ -198,7 +198,7 @@ export function DataRightsCard({ caseId, publicId }: DataRightsCardProps) {
                   type="button"
                   onClick={requestErasure}
                   disabled={!confirmationMatches || eraseState === 'working'}
-                  className="u-btn min-h-[44px] flex-1 bg-[var(--error)] px-3 text-sm font-semibold text-white disabled:opacity-50"
+                  className="u-btn min-h-[44px] flex-1 bg-[var(--error)] px-3 text-[0.9375rem] font-semibold text-white disabled:opacity-50"
                 >
                   {eraseState === 'working' ? t('erasing') : t('erase')}
                 </button>
@@ -207,12 +207,12 @@ export function DataRightsCard({ caseId, publicId }: DataRightsCardProps) {
           ) : null}
 
           {eraseState === 'queued' ? (
-            <p role="status" className="text-xs leading-relaxed text-[var(--ink-muted)]">
+            <p role="status" className="text-[0.8125rem] leading-relaxed text-[var(--ink-muted)]">
               {t('eraseQueued')}
             </p>
           ) : null}
           {eraseState === 'complete' ? (
-            <p role="status" className="flex items-start gap-2 text-xs leading-relaxed text-[var(--success)]">
+            <p role="status" className="flex items-start gap-2 text-[0.8125rem] leading-relaxed text-[var(--success)]">
               <Check className="mt-px h-4 w-4 flex-none" aria-hidden="true" />
               {t('eraseComplete')}
             </p>

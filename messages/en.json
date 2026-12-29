@@ -40,17 +40,12 @@
     "builtFor": "Built for people navigating bank freezes — you stay in control."
   },
   "HomePage": {
-    "eyebrow": "Free · no account · you stay in control",
-    "title": "Bank account frozen or restricted? Organise your case and prepare a letter you can send yourself.",
-    "intro": "Unhold helps you record what the bank told you, organise relevant papers, and prepare a factual draft for the official route identified in your records. <strong>You verify and send everything yourself.</strong> The bank, authority, or court decides what happens next; Unhold cannot promise a release.",
+    "eyebrow": "Free. No account needed.",
+    "title": "Bank account frozen or restricted? Get your case in order and a letter ready to send.",
+    "intro": "Record what the bank told you, keep your papers together, and get a draft letter to check. <strong>You send everything yourself.</strong> The bank, authority or court decides what happens next, and Unhold cannot promise a release.",
     "startCta": "Start my case",
-    "previewLabel": "A preview of what you'll get",
-    "previewPlanTitle": "Your step-by-step plan",
-    "previewLetterTitle": "A ready-to-review draft letter",
-    "previewLetterExcerpt": "To: The Branch Manager … Subject: Request for written restriction details and review of account XXXXXX4417.",
-    "openCaseCta": "I already started — open my case",
-    "recoverCta": "Lost browser? Open with recovery code →",
-    "otherLangCta": "हिंदी में पढ़ें — आपके अधिकार और अगला कदम →",
+    "openCaseCta": "Open my existing case",
+    "recoverCta": "Use a recovery code",
     "howItWorksLabel": "How it works",
     "steps": [
       {
@@ -70,8 +65,8 @@
         "desc": "Email from your phone or visit the branch. Keep the acknowledgement. Unhold never contacts the bank."
       }
     ],
-    "demoTitle": "Just curious? See a worked example",
-    "demoDesc": "Sample facts → suggested next step → full draft letter. No account. Nothing is sent.",
+    "demoTitle": "See a worked example",
+    "demoDesc": "Sample facts, the suggested next step and a full draft letter. Nothing is sent.",
     "goodToKnow": "<strong>Good to know:</strong> we never send anything to your bank. No one can promise an unfreeze. The official cyber helpline is <helpline>1930</helpline>.",
     "rightsLink": "See the practical next steps and official routes →",
     "storiesLabel": "Who this is for",
@@ -155,8 +150,14 @@
         "label": "A cyber / online-fraud complaint",
         "help": "A police cyber cell or the 1930 helpline — the most common reason."
       },
-      "court": { "label": "A court order", "help": "" },
-      "tax": { "label": "A tax or GST notice", "help": "" },
+      "court": {
+        "label": "A court order",
+        "help": ""
+      },
+      "tax": {
+        "label": "A tax or GST notice",
+        "help": ""
+      },
       "kyc": {
         "label": "The bank itself — KYC / documents pending",
         "help": ""

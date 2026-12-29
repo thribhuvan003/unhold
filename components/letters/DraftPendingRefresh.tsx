@@ -61,18 +61,18 @@ export function DraftPendingRefresh({ caseId, level }: { caseId: string; level: 
           {stuck ? t('stuckTitle', { level }) : t('writingTitle', { level })}
         </h1>
       </div>
-      <p className="text-sm leading-relaxed text-[var(--ink-muted)]">
+      <p className="text-[0.9375rem] leading-relaxed text-[var(--ink-muted)]">
         {stuck ? t('stuckBody') : t('writingBody')}
       </p>
       {slow && !stuck ? (
-        <div className="rounded-lg border border-[var(--warn)]/30 bg-[var(--warn-muted)] px-4 py-3 text-sm text-[var(--ink)]">
+        <div className="rounded-lg border border-[var(--warn)]/30 bg-[var(--warn-muted)] px-4 py-3 text-[0.9375rem] text-[var(--ink)]">
           {t('slowNote')}
         </div>
       ) : null}
       {stuck ? (
         <button
           type="button"
-          className="u-btn u-btn-secondary min-h-[44px] w-full text-sm font-semibold"
+          className="u-btn u-btn-secondary min-h-[44px] w-full text-[0.9375rem] font-semibold"
           onClick={() => {
             setStuck(false);
             setSlow(false);
@@ -85,7 +85,7 @@ export function DraftPendingRefresh({ caseId, level }: { caseId: string; level: 
       ) : null}
       <Link
         href={`/cases/${caseId}`}
-        className="inline-block text-sm font-semibold text-[var(--color-sky-deep)] underline underline-offset-4"
+        className="inline-block text-[0.9375rem] font-semibold text-[var(--color-sky-deep)] underline underline-offset-4"
       >
         {t('backToCase')}
       </Link>

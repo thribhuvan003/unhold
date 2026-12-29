@@ -37,7 +37,7 @@ export default async function ImpactPage({ params }: Props) {
         <h1 className="type-display-xl mt-1.5 text-[1.75rem] leading-tight">
           {t("title")}
         </h1>
-        <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-[var(--ink-muted)]">
+        <p className="mt-2.5 text-[1rem] leading-relaxed text-[var(--ink-muted)]">
           {t("intro")}
         </p>
       </div>
@@ -45,7 +45,7 @@ export default async function ImpactPage({ params }: Props) {
       {!stats || stats.casesStarted === 0 ? (
         <section className="u-card animate-fade-up p-5">
           <p className="type-display text-[1.05rem]">{t("emptyTitle")}</p>
-          <p className="mt-1.5 text-[0.875rem] leading-relaxed text-[var(--ink-muted)]">
+          <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-[var(--ink-muted)]">
             {t("emptyBody")}
           </p>
           <Link
@@ -88,7 +88,7 @@ export default async function ImpactPage({ params }: Props) {
         </>
       )}
 
-      <p className="mt-1 text-[0.6875rem] leading-relaxed text-[var(--ink-faint)]">
+      <p className="mt-1 text-[0.8125rem] leading-relaxed text-[var(--ink-faint)]">
         {t("disclaimer")}
       </p>
     </div>

@@ -231,7 +231,7 @@ export default async function LetterPage({ params }: PageProps) {
     <div className="u-case-shell mx-auto flex w-full flex-col gap-3.5">
       <Link
         href={`/cases/${id}`}
-        className="min-h-[44px] self-start pt-2.5 text-sm font-medium text-[var(--ink-muted)] no-underline"
+        className="min-h-[44px] self-start pt-2.5 text-[0.9375rem] font-medium text-[var(--ink-muted)] no-underline"
       >
         {t('backToCase')}
       </Link>
@@ -240,18 +240,18 @@ export default async function LetterPage({ params }: PageProps) {
         <h1 className="type-display-xl text-[1.625rem]">
           {t.has(`levelTitle.${level}`) ? t(`levelTitle.${level}`) : t('fallbackTitle')}
         </h1>
-        <p className="mt-2 text-[0.90625rem] leading-relaxed text-[var(--ink-muted)]">
+        <p className="mt-2 text-[1rem] leading-relaxed text-[var(--ink-muted)]">
           {t.rich('youSendIt', {
             strong: (chunks) => <strong className="text-[var(--ink)]">{chunks}</strong>,
           })}{' '}
-          <span className="inline-block rounded border border-[var(--border)] bg-[var(--surface)] px-1.5 text-[0.6875rem] text-[var(--ink-muted)]">
+          <span className="inline-block rounded border border-[var(--border)] bg-[var(--surface)] px-1.5 text-[0.8125rem] text-[var(--ink-muted)]">
             {t(`levelChip.${level}`)}
           </span>
         </p>
       </div>
 
       {!evidenceReady || !escalation ? (
-        <div className="u-card border-[var(--warn)]/30 bg-[var(--warn-muted)] p-4 text-sm text-[var(--ink)]">
+        <div className="u-card border-[var(--warn)]/30 bg-[var(--warn-muted)] p-4 text-[0.9375rem] text-[var(--ink)]">
           <p className="font-semibold">{t('papersFirstTitle')}</p>
           <p className="mt-1 text-[var(--ink-muted)]">{t('papersFirstBody')}</p>
           <Link href={`/cases/${id}/papers`} className="mt-2 inline-block font-medium underline">
@@ -272,7 +272,7 @@ export default async function LetterPage({ params }: PageProps) {
 
           <p
             lang={locale}
-            className="rounded-[var(--radius-md)] border border-[var(--color-sky)]/30 bg-[var(--color-sky-mist)] px-3.5 py-3 text-[0.84375rem] leading-relaxed text-[var(--ink)]"
+            className="rounded-[var(--radius-md)] border border-[var(--color-sky)]/30 bg-[var(--color-sky-mist)] px-3.5 py-3 text-[0.9375rem] leading-relaxed text-[var(--ink)]"
           >
             {t(`summary.${track}`)}
           </p>

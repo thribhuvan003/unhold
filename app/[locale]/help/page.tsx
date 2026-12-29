@@ -35,10 +35,10 @@ export default async function HelpPage({ params }: Props) {
           <Phone className="h-4 w-4 text-[var(--color-sky-deep)]" strokeWidth={1.75} aria-hidden="true" />
         </span>
         <span className="flex-1">
-          <span className="block text-[0.90625rem] font-semibold text-[var(--ink)]">
+          <span className="block text-[1rem] font-semibold text-[var(--ink)]">
             {t('call1930Title')}
           </span>
-          <span className="mt-px block text-[0.78125rem] text-[var(--ink-faint)]">
+          <span className="mt-px block text-[0.875rem] text-[var(--ink-faint)]">
             {t('call1930Desc')}
           </span>
         </span>
@@ -49,8 +49,8 @@ export default async function HelpPage({ params }: Props) {
         className="flex w-full items-center gap-3 rounded-[var(--radius-lg)] border border-[var(--success)]/30 bg-[var(--success)]/7 px-4 py-3.5 text-left no-underline"
       >
         <span className="flex-1">
-          <span className="block text-sm font-bold text-[var(--ink)]">{t('rightsTitle')}</span>
-          <span className="mt-0.5 block text-[0.78125rem] leading-normal text-[var(--ink-muted)]">
+          <span className="block text-[0.9375rem] font-bold text-[var(--ink)]">{t('rightsTitle')}</span>
+          <span className="mt-0.5 block text-[0.875rem] leading-normal text-[var(--ink-muted)]">
             {t('rightsDesc')}
           </span>
         </span>
@@ -65,16 +65,16 @@ export default async function HelpPage({ params }: Props) {
         href="/open-case"
         className="u-card block p-4 no-underline"
       >
-        <span className="block text-sm font-bold text-[var(--ink)]">{t('recoverTitle')}</span>
-        <span className="mt-0.5 block text-[0.78125rem] leading-normal text-[var(--ink-muted)]">
+        <span className="block text-[0.9375rem] font-bold text-[var(--ink)]">{t('recoverTitle')}</span>
+        <span className="mt-0.5 block text-[0.875rem] leading-normal text-[var(--ink-muted)]">
           {t('recoverDesc')}
         </span>
       </Link>
 
       {whatsappEnabled ? (
         <section className="u-card p-4">
-          <p className="text-sm font-bold text-[var(--ink)]">{t('whatsappTitle')}</p>
-          <p className="mt-1 text-[0.78125rem] leading-relaxed text-[var(--ink-muted)]">
+          <p className="text-[0.9375rem] font-bold text-[var(--ink)]">{t('whatsappTitle')}</p>
+          <p className="mt-1 text-[0.875rem] leading-relaxed text-[var(--ink-muted)]">
             {t('whatsappDesc')}
           </p>
         </section>
@@ -89,7 +89,7 @@ export default async function HelpPage({ params }: Props) {
               href={l.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex min-h-[44px] items-center justify-between gap-2 rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-[0.84375rem] font-medium text-[var(--color-sky-deep)] no-underline"
+              className="flex min-h-[44px] items-center justify-between gap-2 rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-[0.9375rem] font-medium text-[var(--color-sky-deep)] no-underline"
             >
               <span>{t(`links.${l.key}`)}</span>
               <span aria-hidden="true">↗</span>
@@ -100,7 +100,7 @@ export default async function HelpPage({ params }: Props) {
 
       <section className="rounded-[var(--radius-lg)] border border-[var(--error)]/22 bg-[var(--error)]/5 p-4">
         <p className="type-eyebrow text-[var(--error)]">{t('scamTitle')}</p>
-        <ul className="mt-2.5 flex list-disc flex-col gap-1.5 pl-4 text-[0.84375rem] leading-relaxed text-[var(--ink)]">
+        <ul className="mt-2.5 flex list-disc flex-col gap-1.5 pl-4 text-[0.9375rem] leading-relaxed text-[var(--ink)]">
           {scams.map((s, i) => (
             <li key={i}>{s}</li>
           ))}
@@ -112,8 +112,8 @@ export default async function HelpPage({ params }: Props) {
         <div className="mt-2.5 flex flex-col gap-2">
           {glossary.map((g) => (
             <div key={g.term} className="border-b border-[var(--surface)] pb-2 last:border-b-0 last:pb-0">
-              <p className="type-mono-data text-xs text-ink-faint">{g.term}</p>
-              <p className="mt-0.5 text-[0.84375rem] font-medium text-[var(--ink)]">{g.plain}</p>
+              <p className="type-mono-data text-[0.8125rem] text-ink-faint">{g.term}</p>
+              <p className="mt-0.5 text-[0.9375rem] font-medium text-[var(--ink)]">{g.plain}</p>
             </div>
           ))}
         </div>

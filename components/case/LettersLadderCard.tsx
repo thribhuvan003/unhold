@@ -76,17 +76,17 @@ export function LettersLadderCard({
             )}
           >
             <div className="min-w-0 flex-1">
-              <p className="text-[0.84375rem] font-semibold text-[var(--ink)]">
+              <p className="text-[0.9375rem] font-semibold text-[var(--ink)]">
                 {row.name}
               </p>
-              <p className="mt-px text-xs text-[var(--ink-faint)]">
+              <p className="mt-px text-[0.8125rem] text-[var(--ink-faint)]">
                 {row.note}
               </p>
             </div>
             {row.chip ? (
               <span
                 className={cn(
-                  "inline-flex flex-none items-center gap-1 rounded-full px-2.5 py-1 text-[0.71875rem] font-semibold",
+                  "inline-flex flex-none items-center gap-1 rounded-full px-2.5 py-1 text-[0.8125rem] font-semibold",
                   row.chipTone === "success"
                     ? "bg-[var(--success-muted)] text-[var(--success)]"
                     : "bg-[var(--surface)] text-[var(--ink-faint)]",
@@ -101,7 +101,7 @@ export function LettersLadderCard({
             {row.open ? (
               <Link
                 href={`/cases/${caseId}/letters/${row.level}`}
-                className="flex min-h-[44px] flex-none items-center rounded-lg border border-[var(--border-strong)] bg-[var(--surface-raised)] px-3 text-[0.78125rem] font-semibold text-[var(--color-sky-deep)] no-underline"
+                className="flex min-h-[44px] flex-none items-center rounded-lg border border-[var(--border-strong)] bg-[var(--surface-raised)] px-3 text-[0.875rem] font-semibold text-[var(--color-sky-deep)] no-underline"
               >
                 {t("open")}
                 <span className="sr-only"> — {row.name}</span>

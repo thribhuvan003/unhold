@@ -63,8 +63,8 @@ export function BankVisitScript({ ncrpId, amountInr }: Props) {
         className="flex w-full items-center justify-between gap-3 px-4 py-4 text-left"
       >
         <div>
-          <p className="text-sm font-semibold text-[var(--ink)]">{t('toggleTitle')}</p>
-          <p className="mt-0.5 text-xs text-[var(--ink-muted)]">{t('toggleDesc')}</p>
+          <p className="text-[0.9375rem] font-semibold text-[var(--ink)]">{t('toggleTitle')}</p>
+          <p className="mt-0.5 text-[0.8125rem] text-[var(--ink-muted)]">{t('toggleDesc')}</p>
         </div>
         {open ? (
           <ChevronUp className="h-4 w-4 flex-none text-[var(--ink-faint)]" />
@@ -75,7 +75,7 @@ export function BankVisitScript({ ncrpId, amountInr }: Props) {
 
       {open ? (
         <div className="border-t border-[var(--border)] px-4 pb-5 pt-4 space-y-4">
-          <p className="text-sm text-[var(--ink-muted)]">
+          <p className="text-[0.9375rem] text-[var(--ink-muted)]">
             {t.rich('intro', { strong: (chunks) => <strong>{chunks}</strong> })}
           </p>
 
@@ -88,12 +88,12 @@ export function BankVisitScript({ ncrpId, amountInr }: Props) {
                   : 'border-[var(--border)] bg-white'
               }`}
             >
-              <p className="text-sm font-semibold text-[var(--ink)]">
+              <p className="text-[0.9375rem] font-semibold text-[var(--ink)]">
                 {s.emoji} {s.title}
               </p>
               <ul className="space-y-1.5">
                 {s.items.map((item, i) => (
-                  <li key={i} className="flex items-start gap-2 text-sm text-[var(--ink-muted)]">
+                  <li key={i} className="flex items-start gap-2 text-[0.9375rem] text-[var(--ink-muted)]">
                     <span className="mt-1 h-1.5 w-1.5 flex-none rounded-full bg-[var(--ink-faint)]" />
                     {item}
                   </li>
@@ -102,7 +102,7 @@ export function BankVisitScript({ ncrpId, amountInr }: Props) {
             </div>
           ))}
 
-          <p className="text-xs text-[var(--ink-faint)] pt-1">{t('disclaimer')}</p>
+          <p className="text-[0.8125rem] text-[var(--ink-faint)] pt-1">{t('disclaimer')}</p>
         </div>
       ) : null}
     </div>

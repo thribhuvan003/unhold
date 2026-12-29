@@ -154,7 +154,7 @@ export default async function PapersPage({ params }: PageProps) {
   if (!data.authorized) {
     return (
       <section className="u-case-shell mx-auto flex w-full flex-col gap-4">
-        <div className="u-card animate-scale-in border-[var(--warn)]/25 bg-[var(--warn-muted)] px-5 py-6 text-sm text-[var(--ink)]">
+        <div className="u-card animate-scale-in border-[var(--warn)]/25 bg-[var(--warn-muted)] px-5 py-6 text-[0.9375rem] text-[var(--ink)]">
           <p className="font-medium">{t('accessDeniedTitle')}</p>
           <p className="mt-1 text-[var(--ink-muted)]">{t('accessDeniedBody')}</p>
         </div>
@@ -166,13 +166,13 @@ export default async function PapersPage({ params }: PageProps) {
     <section className="u-case-shell mx-auto flex w-full flex-col gap-3.5">
       <Link
         href={`/cases/${id}`}
-        className="min-h-[44px] self-start pt-2.5 text-sm font-medium text-[var(--ink-muted)] no-underline"
+        className="min-h-[44px] self-start pt-2.5 text-[0.9375rem] font-medium text-[var(--ink-muted)] no-underline"
       >
         {t('backToCase')}
       </Link>
       <div className="animate-fade-up">
         <h1 className="type-display-xl text-[1.625rem]">{t('title')}</h1>
-        <p className="mt-2 text-[0.90625rem] leading-relaxed text-[var(--ink-muted)]">
+        <p className="mt-2 text-[1rem] leading-relaxed text-[var(--ink-muted)]">
           {t('subtitle')}
         </p>
       </div>
@@ -193,12 +193,12 @@ export default async function PapersPage({ params }: PageProps) {
         <>
           <BundleButton caseId={id} />
           <section className="rounded-[var(--radius-lg)] border border-[var(--success)]/22 bg-[var(--success)]/7 p-4">
-            <p className="text-sm font-semibold text-[var(--ink)]">
+            <p className="text-[0.9375rem] font-semibold text-[var(--ink)]">
               {t('readyTitle')}
             </p>
             <Link
               href={`/cases/${id}/letters/L1`}
-              className="u-btn u-btn-primary mt-2.5 flex min-h-[48px] w-full text-[0.9375rem] font-semibold"
+              className="u-btn u-btn-primary mt-2.5 flex min-h-[48px] w-full text-[1rem] font-semibold"
             >
               {t('readMyLetter')}
             </Link>

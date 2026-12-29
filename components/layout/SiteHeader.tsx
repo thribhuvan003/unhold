@@ -76,7 +76,7 @@ export function SiteHeader() {
             locale={otherLocale}
             lang={otherLocale}
             aria-label={t("switchLanguage")}
-            className="inline-flex min-h-[44px] items-center rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[0.8125rem] font-bold text-white no-underline"
+            className="inline-flex min-h-[44px] items-center rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[0.875rem] font-bold text-white no-underline"
           >
             {t("languageName")}
           </Link>
@@ -85,7 +85,7 @@ export function SiteHeader() {
               1930 cyber-helpline call pill instead (per the mobile design). */}
           <a
             href="tel:1930"
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[0.8125rem] font-bold text-white no-underline sm:hidden"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[0.875rem] font-bold text-white no-underline sm:hidden"
             aria-label={t("callHelpline")}
           >
             <svg

@@ -56,13 +56,13 @@ export function DraftLetterButton({ caseId, level }: DraftLetterButtonProps) {
         type="button"
         onClick={requestDraft}
         disabled={phase === 'requesting'}
-        className="u-btn u-btn-secondary inline-flex min-h-[44px] items-center gap-1.5 px-3 text-sm disabled:opacity-50"
+        className="u-btn u-btn-secondary inline-flex min-h-[44px] items-center gap-1.5 px-3 text-[0.9375rem] disabled:opacity-50"
       >
         {phase === 'requesting' ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <FilePlus2 className="h-4 w-4" aria-hidden />}
         {phase === 'requesting' ? 'Starting…' : `Generate ${level} letter`}
       </button>
       {phase === 'error' ? (
-        <p role="alert" className="mt-1 text-xs text-[var(--error)]">
+        <p role="alert" className="mt-1 text-[0.8125rem] text-[var(--error)]">
           {error}
         </p>
       ) : null}

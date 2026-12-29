@@ -74,7 +74,7 @@ export function LettersPanel({ caseId, letters }: LettersPanelProps) {
                 <FileText className="mt-0.5 h-5 w-5 shrink-0 text-[var(--ink-faint)]" aria-hidden />
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-sm font-medium text-[var(--ink)]">{level} letter</span>
+                    <span className="text-[0.9375rem] font-medium text-[var(--ink)]">{level} letter</span>
                     {isPreparing ? (
                       <Badge tone="forest">Preparing draft</Badge>
                     ) : letter ? (
@@ -89,7 +89,7 @@ export function LettersPanel({ caseId, letters }: LettersPanelProps) {
               {hasDraft ? (
                 <Link
                   href={`/cases/${caseId}/letters/${level}`}
-                  className="u-btn u-btn-secondary inline-flex min-h-[44px] shrink-0 items-center gap-1.5 px-3 text-sm"
+                  className="u-btn u-btn-secondary inline-flex min-h-[44px] shrink-0 items-center gap-1.5 px-3 text-[0.9375rem]"
                 >
                   View &amp; copy
                   <ArrowRight className="h-4 w-4" aria-hidden />

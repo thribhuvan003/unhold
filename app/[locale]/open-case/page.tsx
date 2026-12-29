@@ -45,11 +45,11 @@ export default function OpenCasePage() {
       <div className="u-card p-5">
         <p className="type-eyebrow">{t('eyebrow')}</p>
         <h1 className="type-display mt-2 text-xl">{t('title')}</h1>
-        <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">{t('body')}</p>
+        <p className="mt-2 text-[0.9375rem] leading-relaxed text-[var(--ink-muted)]">{t('body')}</p>
 
         <form onSubmit={onSubmit} className="mt-4 flex flex-col gap-3">
           <label className="block">
-            <span className="text-sm font-semibold text-[var(--ink)]">{t('publicIdLabel')}</span>
+            <span className="text-[0.9375rem] font-semibold text-[var(--ink)]">{t('publicIdLabel')}</span>
             <input
               className="u-input mt-1.5 font-mono"
               value={publicId}
@@ -61,7 +61,7 @@ export default function OpenCasePage() {
             />
           </label>
           <label className="block">
-            <span className="text-sm font-semibold text-[var(--ink)]">{t('recoveryLabel')}</span>
+            <span className="text-[0.9375rem] font-semibold text-[var(--ink)]">{t('recoveryLabel')}</span>
             <input
               className="u-input mt-1.5 font-mono tracking-widest"
               value={recoveryCode}
@@ -81,13 +81,13 @@ export default function OpenCasePage() {
           <button
             type="submit"
             disabled={submitting}
-            className="u-btn u-btn-primary min-h-[48px] w-full text-sm font-semibold disabled:opacity-50"
+            className="u-btn u-btn-primary min-h-[48px] w-full text-[0.9375rem] font-semibold disabled:opacity-50"
           >
             {submitting ? t('submitting') : t('submit')}
           </button>
         </form>
       </div>
-      <Link href="/start" className="text-center text-sm font-semibold text-[var(--color-sky-deep)] no-underline">
+      <Link href="/start" className="text-center text-[0.9375rem] font-semibold text-[var(--color-sky-deep)] no-underline">
         {t('startFresh')}
       </Link>
     </section>

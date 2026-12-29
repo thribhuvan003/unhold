@@ -68,7 +68,7 @@ export default function OpsMetricsPage() {
 
       {error ? (
         <div className="u-card mt-6 p-5">
-          <p className="type-display text-[0.95rem]">Operator authentication required</p>
+          <p className="type-display text-[1rem]">Operator authentication required</p>
           <p className="type-caption mt-1 text-ink-faint">{error}. Sign in with an operator account to view metrics.</p>
         </div>
       ) : null}
@@ -85,9 +85,9 @@ export default function OpsMetricsPage() {
           </section>
 
           <section>
-            <h2 className="type-display text-[0.95rem]">By job type</h2>
+            <h2 className="type-display text-[1rem]">By job type</h2>
             <div className="u-card mt-2 overflow-x-auto p-0">
-              <table className="w-full text-left text-sm">
+              <table className="w-full text-left text-[0.9375rem]">
                 <thead>
                   <tr className="type-caption text-ink-faint">
                     <th className="px-4 py-2">Type</th>
@@ -118,7 +118,7 @@ export default function OpsMetricsPage() {
           </section>
 
           <section>
-            <h2 className="type-display text-[0.95rem]">Recent failures</h2>
+            <h2 className="type-display text-[1rem]">Recent failures</h2>
             <div className="u-card mt-2 p-4">
               {data.recent_failures.length === 0 ? (
                 <p className="type-caption text-ink-faint">No recent failures. 🎉</p>

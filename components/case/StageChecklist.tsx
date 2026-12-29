@@ -26,7 +26,7 @@ export function StageChecklist({ caseId, stages }: StageChecklistProps) {
                   ? "#authority-actions"
                   : null;
         const openClass =
-          "flex min-h-[44px] flex-none items-center rounded-lg border border-[var(--border-strong)] bg-[var(--surface-raised)] px-3 text-[0.78125rem] font-semibold text-[var(--color-sky-deep)] no-underline";
+          "flex min-h-[44px] flex-none items-center rounded-lg border border-[var(--border-strong)] bg-[var(--surface-raised)] px-3 text-[0.875rem] font-semibold text-[var(--color-sky-deep)] no-underline";
         return (
           <div
             key={stage.title}
@@ -42,7 +42,7 @@ export function StageChecklist({ caseId, stages }: StageChecklistProps) {
             <span
               aria-hidden="true"
               className={cn(
-                "flex h-[26px] w-[26px] flex-none items-center justify-center rounded-full text-[0.8125rem] font-bold",
+                "flex h-[26px] w-[26px] flex-none items-center justify-center rounded-full text-[0.875rem] font-bold",
                 stage.state === "done"
                   ? "border border-[var(--success)]/30 bg-[var(--success-muted)] text-[var(--success)]"
                   : stage.state === "current"
@@ -59,7 +59,7 @@ export function StageChecklist({ caseId, stages }: StageChecklistProps) {
             <div className="min-w-0 flex-1">
               <p
                 className={cn(
-                  "text-[0.90625rem] font-semibold",
+                  "text-[1rem] font-semibold",
                   stage.state === "locked"
                     ? "text-[var(--ink-faint)]"
                     : "text-[var(--ink)]",
@@ -70,7 +70,7 @@ export function StageChecklist({ caseId, stages }: StageChecklistProps) {
                   <span className="sr-only"> {t("locked")}</span>
                 ) : null}
               </p>
-              <p className="text-xs text-[var(--ink-faint)]">{stage.note}</p>
+              <p className="text-[0.8125rem] text-[var(--ink-faint)]">{stage.note}</p>
             </div>
             {href ? (
               href.startsWith("#") ? (

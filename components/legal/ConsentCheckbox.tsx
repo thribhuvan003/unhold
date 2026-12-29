@@ -40,10 +40,10 @@ export function ConsentCheckbox({
         className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--forest)]"
         aria-required={required}
       />
-      <span className="text-sm leading-relaxed text-[var(--ink)]">
+      <span className="text-[0.9375rem] leading-relaxed text-[var(--ink)]">
         {label}
         {!required ? (
-          <span className="ml-2 inline-block rounded-full border border-[var(--border)] bg-[var(--paper)] px-2 py-0.5 align-middle text-[0.6875rem] font-semibold uppercase tracking-wide text-[var(--ink-muted)]">
+          <span className="ml-2 inline-block rounded-full border border-[var(--border)] bg-[var(--paper)] px-2 py-0.5 align-middle text-[0.8125rem] font-semibold uppercase tracking-wide text-[var(--ink-muted)]">
             Optional
           </span>
         ) : null}

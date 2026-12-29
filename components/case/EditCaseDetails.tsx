@@ -115,12 +115,12 @@ export function EditCaseDetails({
     <details className="u-card group overflow-hidden">
       <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-2 px-4 py-3.5 [&::-webkit-details-marker]:hidden">
         <span>
-          <span className="block text-[0.84375rem] font-semibold text-[var(--ink)]">
+          <span className="block text-[0.9375rem] font-semibold text-[var(--ink)]">
             {t('summaryTitle')}
           </span>
-          <span className="mt-px block text-xs text-[var(--ink-muted)]">{t('summarySub')}</span>
+          <span className="mt-px block text-[0.8125rem] text-[var(--ink-muted)]">{t('summarySub')}</span>
         </span>
-        <span className="inline-flex flex-none items-center gap-1 text-xs text-[var(--ink-muted)]">
+        <span className="inline-flex flex-none items-center gap-1 text-[0.8125rem] text-[var(--ink-muted)]">
           <span className="group-open:hidden">{t('edit')}</span>
           <span className="hidden group-open:inline">{t('hide')}</span>
           <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" aria-hidden="true" />
@@ -230,7 +230,7 @@ export function EditCaseDetails({
         </Field>
 
         {hasCommittedLetter ? (
-          <p className="rounded-[var(--radius-md)] border border-[var(--saffron)]/35 bg-[var(--warn-muted)] px-3 py-2 text-xs leading-relaxed text-[var(--ink-muted)]">
+          <p className="rounded-[var(--radius-md)] border border-[var(--saffron)]/35 bg-[var(--warn-muted)] px-3 py-2 text-[0.8125rem] leading-relaxed text-[var(--ink-muted)]">
             {t('committedNote')}
           </p>
         ) : null}
@@ -239,7 +239,7 @@ export function EditCaseDetails({
           type="button"
           onClick={handleSave}
           disabled={saving}
-          className="u-btn u-btn-primary flex min-h-[44px] w-full gap-2 text-sm font-semibold disabled:opacity-50"
+          className="u-btn u-btn-primary flex min-h-[44px] w-full gap-2 text-[0.9375rem] font-semibold disabled:opacity-50"
         >
           {saving ? (
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -262,7 +262,7 @@ export function EditCaseDetails({
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="block">
-      <span className="text-[0.8125rem] font-semibold text-[var(--ink)]">{label}</span>
+      <span className="text-[0.875rem] font-semibold text-[var(--ink)]">{label}</span>
       <div className="mt-1.5">{children}</div>
     </label>
   );

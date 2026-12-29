@@ -131,15 +131,15 @@ export function LetterWorkspace({
 
       {isSent ? (
         <section className="rounded-[var(--radius-lg)] border border-[var(--success)]/22 bg-[var(--success)]/7 px-4 py-3.5">
-          <p className="text-sm font-semibold text-[var(--success)]">{t('sentTitle', { n })}</p>
-          <p className="mt-1 text-[0.8125rem] leading-normal text-[var(--ink-muted)]">
+          <p className="text-[0.9375rem] font-semibold text-[var(--success)]">{t('sentTitle', { n })}</p>
+          <p className="mt-1 text-[0.875rem] leading-normal text-[var(--ink-muted)]">
             {t('sentBody')}
             {level === 'L1' ? t('sentBodyL1') : ''}
             {level === 'L2' ? t('sentBodyL2') : ''}
           </p>
           <Link
             href={`/cases/${caseId}`}
-            className="u-btn u-btn-ghost mt-2.5 flex min-h-[44px] w-full text-sm font-semibold"
+            className="u-btn u-btn-ghost mt-2.5 flex min-h-[44px] w-full text-[0.9375rem] font-semibold"
           >
             {t('backToCase')}
           </Link>

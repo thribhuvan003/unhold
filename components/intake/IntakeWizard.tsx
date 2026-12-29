@@ -172,11 +172,11 @@ export function IntakeWizard({ onComplete, submitting, onExit }: IntakeWizardPro
           type="button"
           onClick={goBack}
           disabled={submitting}
-          className="min-h-[44px] cursor-pointer border-none bg-transparent py-0 pl-0 pr-2 text-sm font-medium text-[var(--ink-muted)]"
+          className="min-h-[44px] cursor-pointer border-none bg-transparent py-0 pl-0 pr-2 text-[0.9375rem] font-medium text-[var(--ink-muted)]"
         >
           {t('back')}
         </button>
-        <span aria-live="polite" className="type-mono-data text-[0.8125rem] text-ink-faint">
+        <span aria-live="polite" className="type-mono-data text-[0.875rem] text-ink-faint">
           {t('progress', { current: step + 1, total: TOTAL_STEPS })}
         </span>
       </div>
@@ -209,7 +209,7 @@ export function IntakeWizard({ onComplete, submitting, onExit }: IntakeWizardPro
         <h2 id={`${formId}-step-title`} className="type-display text-[1.3125rem]">
           {meta.title}
         </h2>
-        <p id={`${formId}-step-hint`} className="mt-1.5 text-[0.8125rem] leading-normal text-[var(--ink-faint)]">
+        <p id={`${formId}-step-hint`} className="mt-1.5 text-[0.875rem] leading-normal text-[var(--ink-faint)]">
           {meta.hint}
         </p>
 
@@ -218,7 +218,7 @@ export function IntakeWizard({ onComplete, submitting, onExit }: IntakeWizardPro
             <label className="block">
               <span className="sr-only">{meta.title}</span>
               <textarea
-                className="u-input min-h-[130px] resize-y p-3 text-[0.9375rem]"
+                className="u-input min-h-[130px] resize-y p-3 text-[1rem]"
                 value={story}
                 maxLength={MAX_STORY_LENGTH}
                 onChange={(e) => {
@@ -227,7 +227,7 @@ export function IntakeWizard({ onComplete, submitting, onExit }: IntakeWizardPro
                 }}
                 placeholder={t('storyPlaceholder')}
               />
-              <p className="type-mono-data mt-1.5 text-xs text-ink-faint">
+              <p className="type-mono-data mt-1.5 text-[0.8125rem] text-ink-faint">
                 {t('storyCounter', { count: storyLen })}
               </p>
             </label>
@@ -284,10 +284,10 @@ export function IntakeWizard({ onComplete, submitting, onExit }: IntakeWizardPro
                     }}
                   />
                   {freezeChoice === o.value ? (
-                    <p className="mb-0.5 mt-1.5 pl-7 text-[0.78125rem] leading-normal text-[var(--ink-faint)]">
+                    <p className="mb-0.5 mt-1.5 pl-7 text-[0.875rem] leading-normal text-[var(--ink-faint)]">
                       {t(`freezeOptions.${o.value}.help`)}{' '}
                       {o.term ? (
-                        <span className="inline-block rounded border border-[var(--border)] bg-[var(--surface)] px-1.5 text-[0.6875rem] text-[var(--ink-muted)]">
+                        <span className="inline-block rounded border border-[var(--border)] bg-[var(--surface)] px-1.5 text-[0.8125rem] text-[var(--ink-muted)]">
                           {t('bankCallsThis', { term: o.term })}
                         </span>
                       ) : null}
@@ -303,7 +303,7 @@ export function IntakeWizard({ onComplete, submitting, onExit }: IntakeWizardPro
               <label className="block">
                 <span className="sr-only">{meta.title}</span>
                 <div className="relative">
-                  <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 font-display text-sm text-[var(--ink-faint)]">
+                  <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 font-display text-[0.9375rem] text-[var(--ink-faint)]">
                     ₹
                   </span>
                   <input
@@ -311,7 +311,7 @@ export function IntakeWizard({ onComplete, submitting, onExit }: IntakeWizardPro
                     inputMode="numeric"
                     maxLength={13}
                     autoComplete="off"
-                    className="u-input py-2 pl-7 pr-3 text-[0.9375rem]"
+                    className="u-input py-2 pl-7 pr-3 text-[1rem]"
                     value={amountInr}
                     // Strip ₹, commas and spaces so a pasted "₹1,00,000" is kept,
                     // not silently dropped by a number input.
@@ -327,7 +327,7 @@ export function IntakeWizard({ onComplete, submitting, onExit }: IntakeWizardPro
                       setAmountInr('2');
                       setStepError(null);
                     }}
-                    className="cursor-pointer rounded-full border border-[var(--saffron)]/40 bg-[var(--warn-muted)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)]"
+                    className="cursor-pointer rounded-full border border-[var(--saffron)]/40 bg-[var(--warn-muted)] px-3 py-1.5 text-[0.8125rem] font-semibold text-[var(--ink)]"
                   >
                     {t('microUpiChip')}
                   </button>
@@ -336,19 +336,19 @@ export function IntakeWizard({ onComplete, submitting, onExit }: IntakeWizardPro
                       key={v}
                       type="button"
                       onClick={() => setAmountInr(String(v))}
-                      className="cursor-pointer rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)]"
+                      className="cursor-pointer rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-[0.8125rem] font-semibold text-[var(--ink)]"
                     >
                       ₹{v.toLocaleString('en-IN')}
                     </button>
                   ))}
                 </div>
-                <span className="mt-2 block text-xs leading-normal text-[var(--ink-faint)]">
+                <span className="mt-2 block text-[0.8125rem] leading-normal text-[var(--ink-faint)]">
                   {t('amountHint')}
                 </span>
               </label>
 
               <label className="block">
-                <span className="text-[0.84375rem] font-semibold text-[var(--ink)]">
+                <span className="text-[0.9375rem] font-semibold text-[var(--ink)]">
                   {t('ncrpLabel')}{' '}
                   <span className="font-normal text-[var(--ink-faint)]">{t('ncrpOptional')}</span>
                 </span>
@@ -365,11 +365,11 @@ export function IntakeWizard({ onComplete, submitting, onExit }: IntakeWizardPro
                   placeholder={t('ncrpPlaceholder')}
                 />
                 {ncrpInvalid ? (
-                  <span id={`${formId}-ncrp-error`} className="mt-1.5 block text-xs text-[var(--warn)]">
+                  <span id={`${formId}-ncrp-error`} className="mt-1.5 block text-[0.8125rem] text-[var(--warn)]">
                     {t('ncrpInvalid')}
                   </span>
                 ) : (
-                  <span className="mt-1.5 block text-xs leading-normal text-[var(--ink-faint)]">
+                  <span className="mt-1.5 block text-[0.8125rem] leading-normal text-[var(--ink-faint)]">
                     {t('ncrpSkip')}
                   </span>
                 )}
@@ -394,7 +394,7 @@ export function IntakeWizard({ onComplete, submitting, onExit }: IntakeWizardPro
                       }}
                     />
                     {reasonChoice === o.value && help ? (
-                      <p className="mb-0.5 mt-1.5 pl-7 text-[0.78125rem] leading-normal text-[var(--ink-faint)]">
+                      <p className="mb-0.5 mt-1.5 pl-7 text-[0.875rem] leading-normal text-[var(--ink-faint)]">
                         {help}
                       </p>
                     ) : null}
@@ -418,7 +418,7 @@ export function IntakeWizard({ onComplete, submitting, onExit }: IntakeWizardPro
             type="button"
             onClick={goNext}
             disabled={submitting}
-            className="u-btn u-btn-secondary min-h-[48px] px-6 text-[0.9375rem] font-semibold"
+            className="u-btn u-btn-secondary min-h-[48px] px-6 text-[1rem] font-semibold"
           >
             {t('next')}
           </button>
@@ -427,14 +427,14 @@ export function IntakeWizard({ onComplete, submitting, onExit }: IntakeWizardPro
             type="button"
             onClick={() => onComplete(buildResult())}
             disabled={submitting}
-            className="u-btn u-btn-primary min-h-[48px] px-6 text-[0.9375rem] font-semibold"
+            className="u-btn u-btn-primary min-h-[48px] px-6 text-[1rem] font-semibold"
           >
             {submitting ? t('starting') : t('startCase')}
           </button>
         )}
       </div>
 
-      <p className="text-center text-xs leading-normal text-[var(--ink-faint)]">
+      <p className="text-center text-[0.8125rem] leading-normal text-[var(--ink-faint)]">
         {t('footerNote')}
       </p>
     </div>
