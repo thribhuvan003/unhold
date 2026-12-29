@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { Check, Loader2 } from 'lucide-react';
+import type { AmountConflict } from '@/lib/case/held-amount';
 import { cn } from '@/lib/ui/cn';
 import {
   PLACEHOLDER_FIELDS,
@@ -19,6 +20,8 @@ type Props = {
   level: 'L1' | 'L2' | 'L3';
   placeholdersMissing: string[];
   evidenceReady?: boolean;
+  /** Set when the notice shows a different amount from the one the user gave. */
+  amountConflict?: AmountConflict | null;
 };
 
 /**
@@ -26,7 +29,7 @@ type Props = {
  * missing). Saves the answers to the case intake, asks the drafter to rewrite
  * the letter with them, and refreshes the page.
  */
-export function LetterDetailsForm({ caseId, level, placeholdersMissing, evidenceReady }: Props) {
+export function LetterDetailsForm({ caseId, level, placeholdersMissing, evidenceReady, amountConflict }: Props) {
   const router = useRouter();
   const t = useTranslations('LetterDetailsForm');
   const locale = useLocale();
@@ -74,13 +77,20 @@ export function LetterDetailsForm({ caseId, level, placeholdersMissing, evidence
 
     const intakeJson: Record<string, unknown> = {};
     let accountLast4: string | undefined;
+    let frozenAmountPaise: number | undefined;
     for (const key of fillable) {
       const def = PLACEHOLDER_FIELDS[key];
       const v = normalizePlaceholderValue(key, values[key] ?? '');
       if (!v) continue;
       if (key === 'AMOUNT_INR') {
         const n = Number(v);
-        if (Number.isFinite(n) && n > 0) intakeJson[def.intakeKey] = Math.min(n, MAX_AMOUNT_INR);
+        if (Number.isFinite(n) && n > 0) {
+          const amount = Math.min(n, MAX_AMOUNT_INR);
+          intakeJson[def.intakeKey] = amount;
+          // Letters read this column first, so a correction has to reach it too.
+          frozenAmountPaise = Math.round(amount * 100);
+          if (amountConflict) intakeJson.amount_checked_paise = amountConflict.noticePaise;
+        }
       } else if (key === 'ACCOUNT_LAST4') {
         accountLast4 = v;
         intakeJson[def.intakeKey] = v;
@@ -102,6 +112,7 @@ export function LetterDetailsForm({ caseId, level, placeholdersMissing, evidence
         body: JSON.stringify({
           intake_json: intakeJson,
           ...(accountLast4 ? { account_last4: accountLast4 } : {}),
+          ...(frozenAmountPaise ? { frozen_amount_paise: frozenAmountPaise } : {}),
         }),
       });
       if (!patchRes.ok) {
@@ -159,6 +170,31 @@ export function LetterDetailsForm({ caseId, level, placeholdersMissing, evidence
 
       {open ? (
         <div className="flex flex-col gap-3 border-t border-[var(--surface)] px-4 py-3.5">
+          {amountConflict ? (
+            <div className="rounded-[var(--radius-md)] border border-[var(--warn)]/30 bg-[var(--warn-muted)] px-3.5 py-3 text-[var(--ink)]">
+              <p className="text-sm font-semibold">{t('amountTitle')}</p>
+              <p className="mt-1 text-[0.8125rem] leading-relaxed text-[var(--ink-muted)]">{t('amountBody')}</p>
+              <div className="mt-2.5 grid gap-2 sm:grid-cols-2">
+                {[
+                  { label: t('amountNotice'), value: amountConflict.noticeInr },
+                  { label: t('amountYours'), value: amountConflict.yoursInr },
+                ].map(({ label, value }) => (
+                  <button
+                    key={label}
+                    type="button"
+                    aria-pressed={values.AMOUNT_INR === String(value)}
+                    onClick={() => setValues((p) => ({ ...p, AMOUNT_INR: String(value) }))}
+                    className="min-h-[44px] cursor-pointer rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface-raised)] px-3 py-2 text-left aria-pressed:border-[var(--ink)]"
+                  >
+                    <span className="block text-xs text-[var(--ink-muted)]">{label}</span>
+                    <span className="block text-base font-semibold tabular-nums">
+                      ₹{value.toLocaleString('en-IN')}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : null}
           {fillable.map((key) => {
             const def = localizePlaceholderField(PLACEHOLDER_FIELDS[key], locale);
             return (
