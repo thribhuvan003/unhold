@@ -45,28 +45,9 @@ Product rules: [`docs/PRODUCT_AND_SAFETY.md`](docs/PRODUCT_AND_SAFETY.md).
 
 ## Architecture
 
-```text
-                 ┌─────────────────────────────────────┐
-  Browser  ────► │  Next.js 16 (App Router + /api/v1)   │
-  (session UI)   └──────────────┬──────────────────────┘
-                                │
-           ┌────────────────────┼────────────────────┐
-           ▼                    ▼                    ▼
-   ┌───────────────┐   ┌────────────────┐   ┌────────────────┐
-   │ Supabase Auth │   │ Postgres       │   │ Private        │
-   │ (browser OK)  │   │ cases, jobs,   │   │ object storage │
-   └───────────────┘   │ escalations…   │   │ (evidence)     │
-                       │ via service    │   └────────────────┘
-                       │ role only*     │
-                       └───────┬────────┘
-                               │
-                       agent_jobs queue
-                       claim → run → complete / retry / dead-letter
-                               │
-              Intake · Verifier · Drafter · Bundle · Monitor
-```
+![Unhold architecture](docs/architecture.svg)
 
-\* Application tables and RPCs are **not** granted to `anon` / `authenticated`. The browser client is for **auth only**. Case data goes through server routes after access checks.
+Application tables and RPCs are **not** granted to `anon` / `authenticated`. The browser client is for **auth only**. Case data goes through server routes after access checks.
 
 ### Request path (simplified)
 
