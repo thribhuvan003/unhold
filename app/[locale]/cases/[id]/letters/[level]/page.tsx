@@ -14,6 +14,8 @@ import { getBankContacts } from '@/lib/banks/official-contacts';
 import { isReadable } from '@/lib/evidence/readability';
 import { getDocumentChecklist } from '@/lib/intake/document-checklist';
 import { getUnfreezePath } from '@/lib/case/unfreeze-path';
+import { findAmountConflict } from '@/lib/case/held-amount';
+import { latestNoticeAmountPaise } from '@/lib/case/latest-notice-amount';
 import { checkProofGates, type ProofGateResult } from '@/lib/escalations/proof-gates';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
@@ -195,9 +197,16 @@ export default async function LetterPage({ params }: PageProps) {
   const metadata = (escalation?.metadata_json ?? {}) as {
     placeholders_missing?: string[];
   };
-  const placeholdersMissing = metadata.placeholders_missing ?? [];
   const sent = escalation?.status === 'sent' || escalation?.sent_at != null;
   const alreadyApproved = escalation?.status === 'approved' || escalation?.approved_at != null;
+  // Checked on every view, because a notice can arrive after the draft was written.
+  const amountConflict =
+    caseRow && !sent && !alreadyApproved
+      ? findAmountConflict(caseRow, await latestNoticeAmountPaise(id))
+      : null;
+  const missing = new Set(metadata.placeholders_missing ?? []);
+  if (amountConflict) missing.add('AMOUNT_INR');
+  const placeholdersMissing = [...missing];
 
   // Pre-emptively check the same proof gate the approve/mark-sent APIs enforce,
   // so a blocked letter explains why and links to the fix instead of only
@@ -257,6 +266,7 @@ export default async function LetterPage({ params }: PageProps) {
               level={level as 'L1' | 'L2' | 'L3'}
               placeholdersMissing={placeholdersMissing}
               evidenceReady={evidenceReady}
+              amountConflict={amountConflict}
             />
           ) : null}
 

@@ -649,6 +649,10 @@
     "backToCase": "← Back to your case"
   },
   "LetterDetailsForm": {
+    "amountTitle": "Your notice shows a different amount",
+    "amountBody": "Check your bank message, then pick the right one. Your letter stays locked until you do.",
+    "amountNotice": "In your notice",
+    "amountYours": "You entered",
     "evidenceFirst": "Add the required papers on the Papers page first to unlock letter details.",
     "completeTitle": "Complete your details",
     "rewriteHint": "Saving updates the draft with what you type.",

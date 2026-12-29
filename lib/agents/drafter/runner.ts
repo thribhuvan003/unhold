@@ -18,6 +18,8 @@ import {
   type LetterDraftOutput,
 } from "@/lib/agents/schemas";
 import { validateDrafterOutput } from "@/lib/agents/validators";
+import { findAmountConflict, hasOtherAmount, heldAmountInr } from "@/lib/case/held-amount";
+import { latestNoticeAmountPaise } from "@/lib/case/latest-notice-amount";
 import { hasGrantedConsent } from "@/lib/consent/record";
 import { createUserAction } from "@/lib/user-actions/create";
 import { appendSwarmEvent } from "@/lib/swarm/append-event";
@@ -52,6 +54,8 @@ export type DrafterCaseContext = {
   frozen_amount_paise: number | null;
   frozen_since: string | null;
   freeze_reason: Database["public"]["Enums"]["freeze_reason"] | null;
+  /** The notice and the user give different amounts. */
+  amountConflict?: boolean;
   proofGateBlocked: boolean;
   placeholderValues: Record<string, string>;
 };
@@ -257,10 +261,11 @@ export async function loadDrafterContext(
   const intake = (caseRow.intake_json ?? {}) as Record<string, unknown>;
   const proofGateBlocked = await checkProofGate(caseId, level);
 
-  const amountInr =
-    caseRow.frozen_amount_paise != null
-      ? String(Math.round(caseRow.frozen_amount_paise / 100))
-      : String(intake.amount_inr ?? "");
+  // When the notice and the user disagree, leave the amount blank so the letter
+  // stays locked until the user confirms one.
+  const amountConflict =
+    findAmountConflict(caseRow, await latestNoticeAmountPaise(caseId)) !== null;
+  const amountInr = amountConflict ? "" : heldAmountInr(caseRow);
 
   // Case-aware sentences so different situations produce genuinely different
   // letters — freeze type, user role and freeze-reason track — without an LLM
@@ -315,6 +320,7 @@ export async function loadDrafterContext(
     frozen_since: caseRow.frozen_since,
     freeze_reason: caseRow.freeze_reason,
     proofGateBlocked,
+    amountConflict,
     placeholderValues,
   };
 }
@@ -396,14 +402,15 @@ export async function runDrafter(
     });
   }
 
-  const llmDraft = await draftWithLlm(ctx);
+  const llmDraft = ctx.amountConflict ? null : await draftWithLlm(ctx);
   if (llmDraft) {
     // Enforce the freeze-reason track: a KYC/court/tax letter that (despite the
     // prompt) cites BNSS/police-freeze law is legally wrong, so it fails
     // validation and we fall back to the correct deterministic template.
     const track = getUnfreezePath(ctx.freeze_reason).track;
     const validation = validateDrafterOutput(llmDraft, track);
-    if (validation.valid && llmDraft.confidence >= 0.7) {
+    const amountOk = !hasOtherAmount(llmDraft.body, ctx.placeholderValues.AMOUNT_INR);
+    if (validation.valid && amountOk && llmDraft.confidence >= 0.7) {
       return llmDraft;
     }
   }
