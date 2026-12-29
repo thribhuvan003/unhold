@@ -2,7 +2,7 @@
 
 Code is already wired. Connection fails only when **Auth Token is missing** or sandbox is not joined.
 
-## 1. Local `.env.local` (`D:\unhold`)
+## 1. Local `.env.local`
 
 ```env
 TWILIO_ACCOUNT_SID=ACxxxxxxxx   # from Twilio Console → Account info
