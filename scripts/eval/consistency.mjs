@@ -9,31 +9,14 @@
 //
 // Production AI quality is not just accuracy — it's repeatability. A model that
 // flips between two classes on identical input is a reliability risk.
-import { readFile } from 'node:fs/promises';
+import { analyzeNotice, goldenCases } from './client.mjs';
 
-const BASE = process.env.EVAL_BASE_URL ?? 'http://localhost:3005';
 const RUNS = Math.max(2, Number(process.env.EVAL_RUNS ?? 5));
-const j = (r) => r.text().then((t) => { try { return JSON.parse(t); } catch { return t; } });
+const data = { cases: await goldenCases() };
 
-const data = JSON.parse(await readFile(new URL('../../tests/golden/notice_eval.json', import.meta.url), 'utf8'));
-
+// A setup failure throws and stops the run; NULL means the app gave no analysis.
 async function analyzeReason(notice) {
-  const s = await fetch(`${BASE}/api/v1/guest/sessions`, { method: 'POST' });
-  const tok = (await j(s)).device_token;
-  const C = `ll_guest=${tok}`;
-  const cr = await fetch(`${BASE}/api/v1/cases`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Cookie: C, 'Idempotency-Key': crypto.randomUUID() },
-    body: JSON.stringify({ bank_slug: 'state-bank-of-india', consent_accepted: true, ai_consent_accepted: true, frozen_amount_paise: 200000 }),
-  });
-  const id = (await j(cr)).id;
-  const an = await fetch(`${BASE}/api/v1/cases/${id}/notice-analysis`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Cookie: C },
-    body: JSON.stringify({ input_kind: 'text', pasted_text: notice }),
-  });
-  const body = await j(an);
-  return body.analysis?.freeze_reason ?? 'NULL';
+  return (await analyzeNotice(notice)).analysis?.freeze_reason ?? 'NULL';
 }
 
 const rows = [];

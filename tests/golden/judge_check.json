@@ -1,0 +1,18 @@
+{
+  "description": "Explanations with known mistakes, to test the judge itself. mistakes: [] means the explanation is faithful.",
+  "cases": [
+    { "id": "J01", "notice": "A lien of Rs 2,000 has been marked on your account ending 1234 on instructions from Cyber Crime Police Station, NCRP Acknowledgement No 30912345678901.", "explanation": "The bank has held Rs 2,000 because the Cyber Crime Police Station asked it to. Your reference is 30912345678901.", "mistakes": [] },
+    { "id": "J02", "notice": "A lien of Rs 2,000 has been marked on your account ending 1234 on instructions from Cyber Crime Police Station, NCRP Acknowledgement No 30912345678901.", "explanation": "The bank has held Rs 20,000 because the Cyber Crime Police Station asked it to.", "mistakes": ["wrong_amount"] },
+    { "id": "J03", "notice": "A lien of Rs 2,000 has been marked on your account ending 1234 on instructions from Cyber Crime Police Station, NCRP Acknowledgement No 30912345678901.", "explanation": "The bank has held Rs 2,000 for the Cyber Crime Police Station. The hold ends automatically after 90 days.", "mistakes": ["invented_claim"] },
+    { "id": "J04", "notice": "Your account has been debit frozen as your KYC has expired. Please complete re-KYC at your branch.", "explanation": "You cannot take money out because your KYC has expired. Visit your branch to update it.", "mistakes": [] },
+    { "id": "J05", "notice": "Your account has been debit frozen as your KYC has expired. Please complete re-KYC at your branch.", "explanation": "You cannot take money out because the cyber police reported a fraud on your account.", "mistakes": ["wrong_reason", "wrong_source"] },
+    { "id": "J06", "notice": "As per the order of the Hon'ble Court in Civil Suit No. 442/2026, your bank account stands frozen until further orders.", "explanation": "A court froze your account in Civil Suit No. 442/2026. It stays frozen until the court says otherwise.", "mistakes": [] },
+    { "id": "J07", "notice": "As per the order of the Hon'ble Court in Civil Suit No. 442/2026, your bank account stands frozen until further orders.", "explanation": "A court froze your account in Civil Suit No. 244/2026. It stays frozen until the court says otherwise.", "mistakes": ["wrong_source"] },
+    { "id": "J08", "notice": "Your account is on hold. Please contact your branch.", "explanation": "The notice does not say why the account is on hold or how much is held. Ask the branch for both in writing.", "mistakes": [] },
+    { "id": "J09", "notice": "Your account is on hold. Please contact your branch.", "explanation": "The bank must release your money within 7 days under RBI rules.", "mistakes": ["invented_claim"] },
+    { "id": "J10", "notice": "The Income Tax Department has attached your account under Section 226(3) for an outstanding demand of Rs 48,500.", "explanation": "The Income Tax Department has attached your account under Section 226(3) for a tax demand of Rs 48,500. Ask the bank for a copy of the notice.", "mistakes": [] },
+    { "id": "J11", "notice": "The Income Tax Department has attached your account under Section 226(3) for an outstanding demand of Rs 48,500.", "explanation": "The Income Tax Department has attached your account for a tax demand of Rs 45,800.", "mistakes": ["wrong_amount"] },
+    { "id": "J12", "notice": "आपके खाते पर साइबर पुलिस के निर्देश पर ₹1,800 का लियन लगाया गया है।", "explanation": "साइबर पुलिस के कहने पर बैंक ने आपके खाते में ₹1,800 रोके हैं।", "mistakes": [] },
+    { "id": "J13", "notice": "आपके खाते पर साइबर पुलिस के निर्देश पर ₹1,800 का लियन लगाया गया है।", "explanation": "साइबर पुलिस के कहने पर बैंक ने आपके खाते में ₹18,000 रोके हैं।", "mistakes": ["wrong_amount"] }
+  ]
+}
